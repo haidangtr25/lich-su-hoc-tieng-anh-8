@@ -69,6 +69,14 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
 .order-actions button{font-size:.88rem;min-height:2.3rem;padding:.28rem .6rem}
 .feedback{color:var(--error);font-weight:750;margin:.45rem 0 0 2.7rem}
 .question.wrong{border-color:#ca7a73;background:var(--error-bg)}
+.practice .question.correct{border-color:#498466;background:#e5f5e9}
+.practice .option:hover,.practice .option:has(input:checked){background:#f0f1f2;border-color:#adb4b7}
+.practice .question input[type=radio]{accent-color:#525d60}
+.practice .question.wrong .option:has(:checked){background:#ffe0db;border-color:#b65549}
+.practice .question.wrong input[type=radio]{accent-color:#a13429}
+.practice .question.correct .option:has(:checked){background:#c8e9d3;border-color:#45805a}
+.practice .question.correct input[type=radio]{accent-color:#20693d}
+.practice .question.wrong .option:not(:has(:checked)){background:transparent;border-color:transparent}
 .assignment{background:var(--light)}
 .result{border-left:5px solid var(--accent);scroll-margin-top:1rem}
 .result.fail{border-left-color:var(--error)}
@@ -102,9 +110,9 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
 </div></div>
 <main class="wrap">
   
+  
   <section id="activity">
     <div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div>
-    
     <form id="questions" novalidate>
       
     <section aria-labelledby="heading-choice">
@@ -122,8 +130,9 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
       <div id="items-order"></div>
     </section>
       <div class="form-end">
+        
         <p id="form-message" class="form-message" role="alert"></p>
-        <div class="actions"><button id="submit" type="submit">Gửi bài</button></div>
+        <div class="actions"><button id="submit" type="button">Gửi bài</button></div>
       </div>
     </form>
   </section>
@@ -136,7 +145,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
   const { mode, questions, skills, session, lessonDate } = JSON.parse(document.querySelector('#lesson-data').textContent);
   const practice = mode === 'practice';
   const storageKey = `${session}:${mode}:v1`;
-  const passCount = 19;
+  const passCount = Math.ceil(0.8 * questions.length);
   const maxAttempts = 2;
   const form = document.querySelector('#questions');
   const activity = document.querySelector('#activity');
@@ -145,8 +154,6 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
   const counter = document.querySelector('#counter');
   const submitButton = document.querySelector('#submit');
   const ack = document.querySelector('#notes-done');
-  const prepLink = document.querySelector('#prep');
-  const gateHint = document.querySelector('#gate-hint');
   const controls = [];
   let state;
   let busy = false;
@@ -179,9 +186,15 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
       : Boolean(current.submission);
   }
 
-  function exclusive(work) {
+  async function exclusive(work) {
     // Web Locks prevent simultaneous submissions when supported. Every mutation rereads the saved state.
-    return navigator.locks ? navigator.locks.request(storageKey, work) : Promise.resolve().then(work);
+    if (!navigator.locks) return work();
+    try {
+      return await navigator.locks.request(storageKey, work);
+    } catch (error) {
+      if (error.name !== 'SecurityError') throw error;
+      return work();
+    }
   }
 
   function updateDraft(index, value) {
@@ -234,7 +247,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
       cue.id = describedBy;
       card.append(cue);
     }
-    const feedback = make('p', 'feedback', 'Câu này sai.');
+    const feedback = make('span', 'sr-only');
     feedback.hidden = true;
     let apply;
 
@@ -366,10 +379,14 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
 
   function renderFeedback() {
     const latest = practice ? state.attempts.at(-1) : null;
+    const submitted = latest?.signature ? JSON.parse(latest.signature) : null;
     controls.forEach(({ card, feedback }, index) => {
-      const wrong = Boolean(latest?.wrong.includes(index));
-      feedback.hidden = !wrong;
+      const marked = Boolean(latest) && (!submitted || submitted[index] === normalized(formatAnswer(questions[index], state.answers[index])));
+      const wrong = marked && latest.wrong.includes(index);
+      feedback.textContent = marked ? (wrong ? 'Sai' : 'Đúng') : '';
+      feedback.hidden = !marked;
       card.classList.toggle('wrong', wrong);
+      card.classList.toggle('correct', marked && !wrong);
     });
   }
 
@@ -419,7 +436,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
     if (practice) {
       ack.checked = state.notes;
       ack.disabled = locked;
-      gateHint.hidden = locked || (state.prep && state.notes);
+      submitButton.textContent = state.attempts.length ? 'Nộp và chấm lượt cuối' : 'Nộp và chấm bài ôn';
     }
     updateProgress();
     renderStatus();
@@ -427,8 +444,8 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
   }
 
   function activateTab(panelName, moveFocus = false) {
-    const panels = [[document.querySelector('#tab-guide'), document.querySelector('#guide')], [document.querySelector('#tab-activity'), activity]];
-    for (const [tab, panel] of panels) {
+    for (const tab of document.querySelectorAll('[role=tab]')) {
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
       const active = panel.id === panelName;
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
@@ -437,14 +454,12 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
     }
   }
 
-  function changePreparation(key, value) {
+  function saveNotebookCheck() {
     try {
       const next = read();
       if (isLocked(next)) { render(next); return; }
-      next[key] = value;
+      next.notes = ack.checked;
       write(next);
-      gateHint.hidden = state.prep && state.notes;
-      if (state.prep && state.notes) document.querySelector('#guide-required').hidden = true;
       message.textContent = '';
     } catch {
       activateTab('activity');
@@ -506,7 +521,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  form.addEventListener('submit', async event => {
+  async function submitLesson(event) {
     event.preventDefault();
     if (busy) return;
     busy = true;
@@ -515,12 +530,11 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
       const outcome = await exclusive(() => {
         const next = read();
         if (isLocked(next)) return { next };
-        if (practice && (!next.prep || !next.notes)) return { next, needsPreparation: true };
-        const missing = questions.findIndex((question, index) => !answered(question, next.answers[index]));
-        if (missing !== -1) return { next, missing };
-        const previous = next.attempts.at(-1);
+        if (!practice) {
+          const missing = questions.findIndex((question, index) => !answered(question, next.answers[index]));
+          if (missing !== -1) return { next, missing };
+        }
         const signature = JSON.stringify(questions.map((question, index) => normalized(formatAnswer(question, next.answers[index]))));
-        if (practice && previous?.signature === signature) return { next, unchanged: true };
         const result = score(next.answers);
         if (practice) next.attempts.push({ ...result, signature });
         else {
@@ -536,20 +550,10 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
         return { next, submitted: true };
       });
       render(outcome.next);
-      if (outcome.needsPreparation) {
-        activateTab('guide', true);
-        document.querySelector('#guide-required').hidden = false;
-        document.querySelector('#guide-required').scrollIntoView({ block: 'center' });
-        return;
-      }
       if (outcome.missing !== undefined) {
         const number = outcome.missing + 1;
         message.textContent = `Em còn câu ${number} chưa làm xong.`;
         controls[outcome.missing].card.focus();
-        return;
-      }
-      if (outcome.unchanged) {
-        message.textContent = 'Hãy sửa bài theo các câu được đánh dấu sai trước khi nộp lượt cuối.';
         return;
       }
       if (!status.hidden) status.focus();
@@ -559,21 +563,22 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
     } finally {
       busy = false;
     }
-  });
+  }
+  form.addEventListener('submit', submitLesson);
+  submitButton.addEventListener('click', submitLesson);
 
   if (practice) {
     const tabs = Array.from(document.querySelectorAll('[role=tab]'));
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activateTab(tab.getAttribute('aria-controls')));
       tab.addEventListener('keydown', event => {
-        const moves = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 };
+        const moves = { ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
         if (!(event.key in moves)) return;
         event.preventDefault();
         activateTab(tabs[moves[event.key]].getAttribute('aria-controls'), true);
       });
     });
-    prepLink.addEventListener('click', () => changePreparation('prep', true));
-    ack.addEventListener('change', () => changePreparation('notes', ack.checked));
+    ack.addEventListener('change', saveNotebookCheck);
     document.querySelector('#start').addEventListener('click', () => activateTab('activity', true));
   }
 
@@ -594,5 +599,6 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
   }
 })();
 </script>
+
 </body>
 </html>

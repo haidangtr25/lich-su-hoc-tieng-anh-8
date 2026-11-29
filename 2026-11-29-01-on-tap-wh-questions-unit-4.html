@@ -69,6 +69,14 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
 .order-actions button{font-size:.88rem;min-height:2.3rem;padding:.28rem .6rem}
 .feedback{color:var(--error);font-weight:750;margin:.45rem 0 0 2.7rem}
 .question.wrong{border-color:#ca7a73;background:var(--error-bg)}
+.practice .question.correct{border-color:#498466;background:#e5f5e9}
+.practice .option:hover,.practice .option:has(input:checked){background:#f0f1f2;border-color:#adb4b7}
+.practice .question input[type=radio]{accent-color:#525d60}
+.practice .question.wrong .option:has(:checked){background:#ffe0db;border-color:#b65549}
+.practice .question.wrong input[type=radio]{accent-color:#a13429}
+.practice .question.correct .option:has(:checked){background:#c8e9d3;border-color:#45805a}
+.practice .question.correct input[type=radio]{accent-color:#20693d}
+.practice .question.wrong .option:not(:has(:checked)){background:transparent;border-color:transparent}
 .assignment{background:var(--light)}
 .result{border-left:5px solid var(--accent);scroll-margin-top:1rem}
 .result.fail{border-left-color:var(--error)}
@@ -107,7 +115,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
     <p class="subtitle" lang="en">Ethnic Groups of Viet Nam</p>
     <div class="rules">
 <p class="rule-title">Tối đa 2 lần thử. Đạt từ 8/10, tương đương 16/20 câu đúng.</p>
-<p>Sau 2 lượt, nếu điểm cao nhất dưới 8/10, bài sẽ khóa và ghi “Không đạt”. Sau mỗi lượt, bài ôn đánh dấu các câu sai.</p>
+<p>Sau 2 lượt, nếu điểm cao nhất dưới 8/10, bài sẽ khóa và ghi “Không đạt”. Câu đúng hiện màu xanh. Câu sai hoặc bỏ trống hiện màu đỏ.</p>
 <p class="rule-note">Ghi phần cốt lõi vào vở trước khi làm. Khi ôn xong, chụp ảnh vở và ảnh điểm gửi vào Zalo Đăng.</p></div>
   </div>
 </header>
@@ -152,7 +160,6 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
   </article>
   <article class="card" aria-labelledby="source-title">
     <h2 id="source-title">Đọc cách đặt câu hỏi trên PREP</h2>
-    <p class="form-message" id="guide-required" role="alert" hidden>Hãy mở bài PREP và đánh dấu đã ghi vở trước khi nộp.</p>
     <p>Trong mục <b>I.2 · Câu hỏi với từ để hỏi (Wh-questions)</b>, đọc ba mẫu câu với trợ động từ, <i>be</i> và động từ khuyết thiếu. Xem các dòng <b>What, When, Where, Who, Which, Why, How, How many, How much</b> và cụm <b>How + tính từ</b>. Áp dụng vào <b>How tall</b> ở SGK trang 43.</p>
     <p>Dừng trước mục I.3. Trong bảng, đọc đúng các mục được liệt kê ở trên.</p>
     <p><a href="https://prepedu.com/vi/blog/cach-dat-cau-hoi-trong-tieng-anh#:~:text=C%C3%A2u%20h%E1%BB%8Fi%20v%E1%BB%9Bi%20t%E1%BB%AB%20%C4%91%E1%BB%83%20h%E1%BB%8Fi%20(Wh-questions)" id="prep" target="_blank" rel="noopener noreferrer">Mở mục Wh-questions trên PREP</a> · Trang tham khảo mở trong tab mới.</p>
@@ -183,7 +190,6 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
 
   <section id="activity" role="tabpanel" aria-labelledby="tab-activity" tabindex="0" hidden>
     <div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div>
-    <aside id="gate-hint" class="assignment"><p>Trước khi nộp, hãy mở PREP và đánh dấu đã ghi vở trong tab <b>Tham khảo</b>.</p></aside>
     <form id="questions" novalidate>
       
     <section aria-labelledby="heading-choice">
@@ -201,8 +207,9 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
       <div id="items-order"></div>
     </section>
       <div class="form-end">
+        <p>Câu bỏ trống tính sai. Mỗi lần nộp sẽ dùng một lượt ôn.</p>
         <p id="form-message" class="form-message" role="alert"></p>
-        <div class="actions"><button id="submit" type="submit">Chấm lượt ôn</button></div>
+        <div class="actions"><button id="submit" type="button">Nộp và chấm bài ôn</button></div>
       </div>
     </form>
   </section>
@@ -224,8 +231,6 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
   const counter = document.querySelector('#counter');
   const submitButton = document.querySelector('#submit');
   const ack = document.querySelector('#notes-done');
-  const prepLink = document.querySelector('#prep');
-  const gateHint = document.querySelector('#gate-hint');
   const controls = [];
   let state;
   let busy = false;
@@ -258,9 +263,15 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
       : Boolean(current.submission);
   }
 
-  function exclusive(work) {
+  async function exclusive(work) {
     // Web Locks prevent simultaneous submissions when supported. Every mutation rereads the saved state.
-    return navigator.locks ? navigator.locks.request(storageKey, work) : Promise.resolve().then(work);
+    if (!navigator.locks) return work();
+    try {
+      return await navigator.locks.request(storageKey, work);
+    } catch (error) {
+      if (error.name !== 'SecurityError') throw error;
+      return work();
+    }
   }
 
   function updateDraft(index, value) {
@@ -313,7 +324,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
       cue.id = describedBy;
       card.append(cue);
     }
-    const feedback = make('p', 'feedback', 'Câu này sai.');
+    const feedback = make('span', 'sr-only');
     feedback.hidden = true;
     let apply;
 
@@ -445,10 +456,14 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
 
   function renderFeedback() {
     const latest = practice ? state.attempts.at(-1) : null;
+    const submitted = latest?.signature ? JSON.parse(latest.signature) : null;
     controls.forEach(({ card, feedback }, index) => {
-      const wrong = Boolean(latest?.wrong.includes(index));
-      feedback.hidden = !wrong;
+      const marked = Boolean(latest) && (!submitted || submitted[index] === normalized(formatAnswer(questions[index], state.answers[index])));
+      const wrong = marked && latest.wrong.includes(index);
+      feedback.textContent = marked ? (wrong ? 'Sai' : 'Đúng') : '';
+      feedback.hidden = !marked;
       card.classList.toggle('wrong', wrong);
+      card.classList.toggle('correct', marked && !wrong);
     });
   }
 
@@ -498,7 +513,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
     if (practice) {
       ack.checked = state.notes;
       ack.disabled = locked;
-      gateHint.hidden = locked || (state.prep && state.notes);
+      submitButton.textContent = state.attempts.length ? 'Nộp và chấm lượt cuối' : 'Nộp và chấm bài ôn';
     }
     updateProgress();
     renderStatus();
@@ -516,14 +531,12 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
     }
   }
 
-  function changePreparation(key, value) {
+  function saveNotebookCheck() {
     try {
       const next = read();
       if (isLocked(next)) { render(next); return; }
-      next[key] = value;
+      next.notes = ack.checked;
       write(next);
-      gateHint.hidden = state.prep && state.notes;
-      if (state.prep && state.notes) document.querySelector('#guide-required').hidden = true;
       message.textContent = '';
     } catch {
       activateTab('activity');
@@ -585,7 +598,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  form.addEventListener('submit', async event => {
+  async function submitLesson(event) {
     event.preventDefault();
     if (busy) return;
     busy = true;
@@ -594,12 +607,11 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
       const outcome = await exclusive(() => {
         const next = read();
         if (isLocked(next)) return { next };
-        if (practice && (!next.prep || !next.notes)) return { next, needsPreparation: true };
-        const missing = questions.findIndex((question, index) => !answered(question, next.answers[index]));
-        if (missing !== -1) return { next, missing };
-        const previous = next.attempts.at(-1);
+        if (!practice) {
+          const missing = questions.findIndex((question, index) => !answered(question, next.answers[index]));
+          if (missing !== -1) return { next, missing };
+        }
         const signature = JSON.stringify(questions.map((question, index) => normalized(formatAnswer(question, next.answers[index]))));
-        if (practice && previous?.signature === signature) return { next, unchanged: true };
         const result = score(next.answers);
         if (practice) next.attempts.push({ ...result, signature });
         else {
@@ -615,20 +627,10 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
         return { next, submitted: true };
       });
       render(outcome.next);
-      if (outcome.needsPreparation) {
-        activateTab('guide', true);
-        document.querySelector('#guide-required').hidden = false;
-        document.querySelector('#guide-required').scrollIntoView({ block: 'center' });
-        return;
-      }
       if (outcome.missing !== undefined) {
         const number = outcome.missing + 1;
         message.textContent = `Em còn câu ${number} chưa làm xong.`;
         controls[outcome.missing].card.focus();
-        return;
-      }
-      if (outcome.unchanged) {
-        message.textContent = 'Hãy sửa bài theo các câu được đánh dấu sai trước khi nộp lượt cuối.';
         return;
       }
       if (!status.hidden) status.focus();
@@ -638,7 +640,9 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
     } finally {
       busy = false;
     }
-  });
+  }
+  form.addEventListener('submit', submitLesson);
+  submitButton.addEventListener('click', submitLesson);
 
   if (practice) {
     const tabs = Array.from(document.querySelectorAll('[role=tab]'));
@@ -651,8 +655,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
         activateTab(tabs[moves[event.key]].getAttribute('aria-controls'), true);
       });
     });
-    prepLink.addEventListener('click', () => changePreparation('prep', true));
-    ack.addEventListener('change', () => changePreparation('notes', ack.checked));
+    ack.addEventListener('change', saveNotebookCheck);
     document.querySelector('#start').addEventListener('click', () => activateTab('activity', true));
   }
 
