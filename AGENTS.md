@@ -14,3 +14,5 @@ Khi Đăng hỏi “tuần này nên học gì”, xem lịch sử buổi học 
 - Header nêu tối đa hai lượt ôn và ngưỡng **từ 8/10 là đạt**. Bấm nộp sẽ chấm ngay các câu đã làm và tính câu bỏ trống là sai. Việc mở PREP và đánh dấu đã ghi vở là lời nhắc học tập. Sau mỗi lượt, tô xanh câu làm đúng, tô đỏ câu sai hoặc bỏ trống. Ở câu sai, giữ các phương án chưa chọn ở màu trung tính để học sinh tự sửa. Đạt thì khóa bài và nhắc chụp màn hình điểm cùng ảnh vở gửi Zalo Đăng. Nếu điểm cao nhất dưới 8/10 sau hai lượt, khóa bài và ghi Không đạt.
 - Đăng gửi file kiểm tra sau khi nhận ảnh điểm đạt và ảnh vở. Đề đánh giá đúng nội dung vừa ôn bằng trắc nghiệm, điền từ và xếp câu. Nộp một lần, sau đó hiện lời nhắc tải tệp bài nộp gửi Zalo Đăng.
 - Tệp bài nộp ghi ngày, nội dung, đề, điểm, câu trả lời, câu sai và phân loại từng kỹ năng thành Đạt hoặc Cần học lại. Chuẩn bị tin nhắn cho phụ huynh ở mọi mức điểm. Đăng lưu kết quả thật vào lịch sử GitHub khi nhận bài.
+
+- Gom hai file HTML của từng buổi vào cùng một thư mục trên máy và trên GitHub. Đặt tên theo mẫu **DD-MM - Nội dung ôn** và cập nhật các liên kết trong lịch sử.
