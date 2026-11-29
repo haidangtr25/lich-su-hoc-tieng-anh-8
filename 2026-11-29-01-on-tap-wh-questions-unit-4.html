@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ôn tập Wh-questions · Unit 4 · Tiếng Anh 8</title>
+  <style>:root{color-scheme:light;--ink:#152d2a;--muted:#425d58;--paper:#f0f6f2;--card:#fff;--line:#c9dcd2;--accent:#12664c;--light:#e2f3e9;--hero:#103b31;--hero-text:#d1f4df;--error:#9c261f;--error-bg:#fff0ee;--round:1rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body.test{--ink:#282338;--muted:#534768;--paper:#f4f2f8;--line:#d9d0e5;--accent:#5b3279;--light:#eee4f7;--hero:#33264c;--hero-text:#eee0fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.58;font-size:1rem}
+button,input{font:inherit}
+button,a,input,label.option{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b14918;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--accent);text-underline-offset:.18em}
+.wrap{width:min(58rem,calc(100% - 2rem));margin-inline:auto}
+.hero{background:var(--hero);color:#fff;padding:2.5rem 0 2.65rem;border-bottom:.35rem solid var(--accent)}
+.meta{color:var(--hero-text);font-size:.88rem;font-weight:700;margin:0 0 .55rem}
+h1,h2,h3,p{overflow-wrap:break-word}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.65rem,8vw,4.45rem);letter-spacing:-.05em;line-height:1.04;margin:0 0 .65rem}
+.subtitle{color:var(--hero-text);margin:0 0 1.2rem;font-weight:650}
+.rules{max-width:47rem;border-left:3px solid var(--hero-text);padding:.1rem 0 .1rem .95rem}
+.rules p{margin:.2rem 0}
+.rules .rule-note{color:var(--hero-text)}
+.rules .rule-title{font-weight:750}
+.bar{border-bottom:1px solid var(--line);background:var(--card)}
+.bar>.wrap{min-height:4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.5rem 0}
+.tabs{display:flex;gap:.45rem}
+.tabs button{border:1px solid transparent;background:transparent;color:var(--muted);padding:.52rem .8rem}
+.tabs button[aria-selected=true]{background:var(--light);color:var(--accent);border-color:var(--line)}
+.counter{margin:0;color:var(--muted);font-size:.9rem;font-weight:700}
+main{padding-block:1.5rem 3.5rem}
+.card,.result,.assignment,.question{background:var(--card);border:1px solid var(--line);border-radius:var(--round)}
+.card,.result,.assignment{padding:clamp(1rem,3vw,1.65rem);margin-bottom:1rem}
+h2,h3{line-height:1.25;margin:0 0 .5rem}
+h2{font-size:clamp(1.35rem,3vw,1.7rem)}
+h3{font-size:1.07rem}
+.card p,.assignment p,.result p{margin:.45rem 0}
+.card ul{padding-left:1.25rem;margin:.5rem 0 0}
+.card li+li{margin-top:.4rem}
+.overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.15rem 0 0}
+.overview section{background:var(--paper);padding:1rem;border-radius:.75rem}
+.overview p{margin:.4rem 0}
+.overview .example{color:var(--muted);font-size:.93rem}
+.glossary{margin-top:.8rem!important;color:var(--muted)}
+.checkline{display:flex;align-items:flex-start;gap:.55rem;margin-top:.9rem;cursor:pointer}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);inline-size:1.15rem;block-size:1.15rem;flex:none;margin:.22rem 0 0}
+.section-head{margin:1.5rem 0 .75rem}
+.section-head p{color:var(--muted);margin:.25rem 0}
+.question{position:relative;padding:.95rem 1rem;margin:0 0 .6rem;min-width:0}
+fieldset.question legend{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.question-title{display:flex;align-items:baseline;gap:.55rem;margin:0;font-weight:700}
+.number{color:var(--accent);font-size:.87rem;min-width:2.15rem;flex:none}
+.cue{margin:.2rem 0 .65rem 2.7rem;color:var(--muted)}
+.choices{display:grid;gap:.35rem;margin:.55rem 0 0 2.7rem}
+.option{display:flex;align-items:flex-start;gap:.55rem;width:fit-content;padding:.35rem .6rem;border:1px solid transparent;border-radius:.55rem;cursor:pointer}
+.option:hover,.option:has(input:checked){background:var(--light);border-color:var(--line)}
+.fill{display:block;margin:.5rem 0 .15rem 2.7rem;max-width:calc(100% - 2.7rem);width:19rem;color:var(--ink);padding:.52rem .68rem;border:1px solid #7c9186;border-radius:.55rem;background:#fff}
+.fill:disabled{opacity:1;background:var(--paper)}
+.assembly{margin:.5rem 0 .15rem 2.7rem}
+.tray{min-height:2.7rem;background:var(--paper);border:1px solid var(--line);border-radius:.55rem;padding:.4rem .6rem;margin:.25rem 0 .55rem}
+.tiles,.order-actions,.actions{display:flex;flex-wrap:wrap;gap:.45rem}
+button,.button{display:inline-flex;align-items:center;justify-content:center;min-height:2.65rem;padding:.55rem 1rem;border-radius:.6rem;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;line-height:1.3}
+button:not(:disabled):hover,.button:hover{filter:brightness(.93)}
+button:disabled{cursor:default;opacity:.53}
+button.secondary,.button.secondary,.tiles button,.order-actions button{color:var(--accent);border-color:var(--line);background:var(--card)}
+.tiles button{background:var(--light);font-weight:650;padding:.37rem .68rem}
+.order-actions{margin-top:.45rem}
+.order-actions button{font-size:.88rem;min-height:2.3rem;padding:.28rem .6rem}
+.feedback{color:var(--error);font-weight:750;margin:.45rem 0 0 2.7rem}
+.question.wrong{border-color:#ca7a73;background:var(--error-bg)}
+.assignment{background:var(--light)}
+.result{border-left:5px solid var(--accent);scroll-margin-top:1rem}
+.result.fail{border-left-color:var(--error)}
+.result .score{font-size:2.35rem;font-weight:800;color:var(--accent);line-height:1.1}
+.result .score small{font-size:1.1rem}
+.result:focus,.question:focus{outline:2px solid var(--accent);outline-offset:3px}
+.result .actions{margin-top:.85rem}
+.form-end{background:var(--card);border:1px solid var(--line);border-radius:var(--round);padding:1rem;margin-top:1rem}
+.form-end .actions{align-items:center}
+.form-message{margin:.25rem 0;color:var(--error);font-weight:650}
+.done-note{color:var(--muted);font-size:.94rem}
+.sr-only{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:35rem){.overview{grid-template-columns:1fr}.hero{padding:1.75rem 0 1.8rem}.cue,.choices,.assembly,.fill,.feedback{margin-left:0}.fill{max-width:100%}.section-head p{line-height:1.45}.bar>.wrap{gap:.4rem}.question{padding:.8rem}}
+@media (max-width:25rem){.bar>.wrap{align-items:flex-start;flex-direction:column}.counter{padding-left:.15rem}}
+</style>
+</head>
+<body class="practice">
+<header class="hero">
+  <div class="wrap">
+    <p class="meta">TIẾNG ANH 8 GLOBAL SUCCESS · UNIT 4</p>
+    <h1>Ôn tập Wh-questions</h1>
+    <p class="subtitle" lang="en">Ethnic Groups of Viet Nam</p>
+    <div class="rules">
+<p class="rule-title">Tối đa 2 lần thử. Sau 2 lần thử, điểm cao nhất từ 9/10 trở xuống là Không đạt.</p>
+<p>Đạt khi đúng ít nhất 19/20 câu, tương đương trên 9/10. Bài ôn đánh dấu các câu sai.</p>
+<p class="rule-note">Ghi phần cốt lõi vào vở trước khi làm. Khi ôn xong, chụp ảnh vở và ảnh điểm gửi vào Zalo Đăng.</p></div>
+  </div>
+</header>
+<div class="bar"><div class="wrap">
+  
+<div class="tabs" role="tablist" aria-label="Nội dung ôn tập">
+  <button id="tab-guide" role="tab" aria-controls="guide" aria-selected="true" type="button">Tham khảo</button>
+  <button id="tab-activity" role="tab" aria-controls="activity" aria-selected="false" tabindex="-1" type="button">Làm bài ôn</button>
+</div>
+  <p id="counter" class="counter"></p>
+</div></div>
+<main class="wrap">
+  
+<section id="guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0">
+  <article class="card" aria-labelledby="overview-title">
+    <h2 id="overview-title">Ghi phần cốt lõi vào vở</h2>
+    <p>Ghi bốn mục bên dưới, mỗi mục kèm một ví dụ. Sau khi ôn xong, chụp phần ghi chép cùng ảnh điểm để gửi vào Zalo Đăng.</p>
+    <div class="overview">
+      <section>
+        <h3>Chọn từ theo thông tin cần hỏi</h3>
+        <p><b>What</b> hỏi sự vật hoặc hoạt động, <b>Where</b> hỏi nơi chốn, <b>When</b> hỏi thời gian, <b>Why</b> hỏi lý do, <b>Which</b> hỏi lựa chọn đã nêu.</p>
+        <p class="example" lang="en">Where do you live? · Which bag do you like, the blue one or the red one?</p>
+      </section>
+      <section>
+        <h3>Đưa be hoặc can ra trước chủ ngữ</h3>
+        <p><b>Wh + am/is/are + chủ ngữ + …?</b><br><b>Wh + can + chủ ngữ + động từ nguyên mẫu + …?</b></p>
+        <p class="example" lang="en">When is the show? · Where can I buy a ticket?</p>
+      </section>
+      <section>
+        <h3>Dùng do, does hoặc did với động từ thường</h3>
+        <p><b>Wh + do/does/did + chủ ngữ + động từ nguyên mẫu + …?</b> Hiện tại dùng <b>do</b> với I/you/we/they hoặc chủ ngữ số nhiều, <b>does</b> với he/she/it hoặc chủ ngữ ngôi ba số ít. Quá khứ dùng <b>did</b> với mọi chủ ngữ.</p>
+        <p class="example" lang="en">Where does Hoa live? · What did you see yesterday?</p>
+      </section>
+      <section>
+        <h3>Nhớ mẫu Who và các cụm How</h3>
+        <p><b>Who</b> hỏi về người. Khi <b>Who</b> là người thực hiện hành động, đặt động từ ngay sau <b>Who</b> trong mẫu câu đơn giản của buổi này.</p>
+        <p><b>How</b> hỏi cách thức, <b>How tall</b> hỏi chiều cao, <b>How many + danh từ số nhiều</b> hỏi số lượng đếm được, <b>How much + danh từ không đếm được</b> hỏi lượng.</p>
+        <p class="example" lang="en">Who sings this song? · How many books do you have?</p>
+      </section>
+    </div>
+    <p class="glossary"><b>Từ Unit 4 gặp trong bài:</b> <span lang="en">stilt house</span> (nhà sàn), <span lang="en">communal house</span> (nhà sinh hoạt cộng đồng), <span lang="en">terraced fields</span> (ruộng bậc thang), <span lang="en">gong</span> (cồng/chiêng), <span lang="en">bamboo flute</span> (sáo trúc), <span lang="en">folk dance</span> (điệu múa dân gian), <span lang="en">sticky rice</span> (xôi/gạo nếp).</p>
+  </article>
+  <article class="card" aria-labelledby="source-title">
+    <h2 id="source-title">Đọc cách đặt câu hỏi trên PREP</h2>
+    <p class="form-message" id="guide-required" role="alert" hidden>Hãy mở bài PREP và đánh dấu đã ghi vở trước khi nộp.</p>
+    <p>Trong mục <b>I.2 · Câu hỏi với từ để hỏi (Wh-questions)</b>, đọc ba mẫu câu với trợ động từ, <i>be</i> và động từ khuyết thiếu. Xem các dòng <b>What, When, Where, Who, Which, Why, How, How many, How much</b> và cụm <b>How + tính từ</b>. Áp dụng vào <b>How tall</b> ở SGK trang 43.</p>
+    <p>Dừng trước mục I.3. Trong bảng, đọc đúng các mục được liệt kê ở trên.</p>
+    <p><a href="https://prepedu.com/vi/blog/cach-dat-cau-hoi-trong-tieng-anh#:~:text=C%C3%A2u%20h%E1%BB%8Fi%20v%E1%BB%9Bi%20t%E1%BB%AB%20%C4%91%E1%BB%83%20h%E1%BB%8Fi%20(Wh-questions)" id="prep" target="_blank" rel="noopener noreferrer">Mở mục Wh-questions trên PREP</a> · Trang tham khảo mở trong tab mới.</p>
+    <label class="checkline"><input id="notes-done" type="checkbox"> <span>Em đã ghi bốn mục vào vở.</span></label>
+    <div class="actions" style="margin-top:1rem"><button id="start" type="button">Sang bài ôn</button></div>
+  </article>
+</section>
+  <section id="activity" role="tabpanel" aria-labelledby="tab-activity" tabindex="0" hidden>
+    <div id="result" class="result" tabindex="-1" aria-live="polite" hidden></div>
+    <aside id="gate-hint" class="assignment"><p>Trước khi nộp, hãy mở PREP và đánh dấu đã ghi vở trong tab <b>Tham khảo</b>.</p></aside>
+    <form id="questions" novalidate>
+      
+    <section aria-labelledby="heading-choice">
+      <div class="section-head"><h2 id="heading-choice">A. Trắc nghiệm</h2><p>Chọn một phương án cho mỗi câu.</p></div>
+      <div id="items-choice"></div>
+    </section>
+
+    <section aria-labelledby="heading-fill">
+      <div class="section-head"><h2 id="heading-fill">B. Điền từ</h2><p>Điền từ hoặc cụm từ tiếng Anh vào chỗ trống.</p></div>
+      <div id="items-fill"></div>
+    </section>
+
+    <section aria-labelledby="heading-order">
+      <div class="section-head"><h2 id="heading-order">C. Xếp thành câu hỏi</h2><p>Bấm lần lượt vào các cụm theo thứ tự em chọn.</p></div>
+      <div id="items-order"></div>
+    </section>
+      <div class="form-end">
+        <p id="form-message" class="form-message" role="alert"></p>
+        <div class="actions"><button id="submit" type="submit">Chấm lượt ôn</button></div>
+      </div>
+    </form>
+  </section>
+  <noscript><p class="card">Hãy bật JavaScript rồi tải lại trang để làm bài.</p></noscript>
+</main>
+<script id="lesson-data" type="application/json">{"mode":"practice","questions":[{"kind":"choice","skill":"word","prompt":"___ do the children learn at the club?","options":["When","What","Where"],"answer":"What","cue":"They learn a folk dance."},{"kind":"choice","skill":"word","prompt":"___ do the students practise their dance?","options":["Where","Why","What"],"answer":"Where","cue":"In the communal house."},{"kind":"choice","skill":"word","prompt":"___ is the village festival?","options":["What","Where","When"],"answer":"When","cue":"It is in April."},{"kind":"choice","skill":"word","prompt":"___ do the visitors stop here?","options":["Which","Why","Where"],"answer":"Why","cue":"Because they want to see the terraced fields."},{"kind":"choice","skill":"word","prompt":"___ instrument does Mai choose, the gong or the bamboo flute?","options":["Why","Where","Which"],"answer":"Which","cue":"She chooses the bamboo flute."},{"kind":"choice","skill":"whohow","prompt":"___ is the stilt house?","options":["How many","How tall","How much"],"answer":"How tall","cue":"It is five metres tall."},{"kind":"choice","skill":"whohow","prompt":"Chọn câu hỏi về người chơi cồng.","options":["Who does plays the gong?","Where does Minh play the gong?","Who plays the gong?"],"answer":"Who plays the gong?","cue":"Minh plays the gong."},{"kind":"choice","skill":"whohow","prompt":"___ do they go to the festival?","options":["How","Who","How many"],"answer":"How","cue":"They go by bus."},{"kind":"fill","skill":"be","prompt":"Where ___ the bamboo flute?","answer":"is","cue":"It is on the table."},{"kind":"fill","skill":"be","prompt":"Where ___ the two gongs?","answer":"are","cue":"They are near the door."},{"kind":"fill","skill":"be","prompt":"Where ___ we buy sticky rice?","answer":"can","cue":"You can buy it at the market."},{"kind":"fill","skill":"aux","prompt":"What ___ Hoa make for the festival every year?","answer":"does","cue":"She makes a paper lantern."},{"kind":"fill","skill":"aux","prompt":"When ___ the students visit the village last year?","answer":"did","cue":"They visited it in May."},{"kind":"fill","skill":"whohow","prompt":"___ stilt houses do you see in the picture?","answer":"How many","cue":"I see six stilt houses."},{"kind":"order","skill":"be","tokens":["the communal house","where","is"],"answer":"Where is the communal house?","cue":"It is next to the school."},{"kind":"order","skill":"be","tokens":["find","the market","how","we","can"],"answer":"How can we find the market?","cue":"You can follow the signs."},{"kind":"order","skill":"aux","tokens":["the children","what","do","wear"],"answer":"What do the children wear?","cue":"They wear traditional clothes."},{"kind":"order","skill":"aux","tokens":["practise","why","Mai","does","the dance"],"answer":"Why does Mai practise the dance?","cue":"Because she wants to dance at the festival."},{"kind":"order","skill":"aux","tokens":["did","yesterday","where","eat","they"],"answer":"Where did they eat yesterday?","cue":"They ate at home."},{"kind":"order","skill":"whohow","tokens":["do","for the meal","need","how much","they","rice"],"answer":"How much rice do they need for the meal?","cue":"They need two kilos of rice."}],"skills":{"word":"Chọn What / Where / When / Why / Which","be":"Đặt câu với be hoặc can","aux":"Dùng do / does / did và động từ nguyên mẫu","whohow":"Dùng Who hoặc How và các cụm How"},"session":"2026-11-29-lop8-unit4-wh-questions","lessonDate":"2026-11-29"}</script>
+<script>(() => {
+  'use strict';
+
+  const { mode, questions, skills, session, lessonDate } = JSON.parse(document.querySelector('#lesson-data').textContent);
+  const practice = mode === 'practice';
+  const storageKey = `${session}:${mode}:v1`;
+  const passCount = 19;
+  const maxAttempts = 2;
+  const form = document.querySelector('#questions');
+  const activity = document.querySelector('#activity');
+  const status = document.querySelector('#result');
+  const message = document.querySelector('#form-message');
+  const counter = document.querySelector('#counter');
+  const submitButton = document.querySelector('#submit');
+  const ack = document.querySelector('#notes-done');
+  const prepLink = document.querySelector('#prep');
+  const gateHint = document.querySelector('#gate-hint');
+  const controls = [];
+  let state;
+  let busy = false;
+
+  function renderStorageError() {
+    status.className = 'result fail';
+    status.hidden = false;
+    status.innerHTML = '<h2>Trình duyệt chưa lưu được lượt làm</h2><p>Hãy mở lại tệp bằng Chrome hoặc Edge ở chế độ thường và cho phép lưu dữ liệu cục bộ.</p>';
+    form.hidden = true;
+  }
+
+  function read() {
+    const stored = localStorage.getItem(storageKey);
+    if (stored === null) return { answers: {}, attempts: [], prep: false, notes: false, submission: null };
+    const result = JSON.parse(stored);
+    if (!Array.isArray(result.attempts) || !result.answers || typeof result.answers !== 'object') {
+      throw new Error('Invalid lesson state');
+    }
+    return result;
+  }
+
+  function write(next) {
+    localStorage.setItem(storageKey, JSON.stringify(next));
+    state = next;
+  }
+
+  function isLocked(current) {
+    return practice
+      ? current.attempts.length >= maxAttempts || current.attempts.some(attempt => attempt.correct >= passCount)
+      : Boolean(current.submission);
+  }
+
+  function exclusive(work) {
+    // Web Locks prevent simultaneous submissions when supported. Every mutation rereads the saved state.
+    return navigator.locks ? navigator.locks.request(storageKey, work) : Promise.resolve().then(work);
+  }
+
+  function updateDraft(index, value) {
+    try {
+      const next = read();
+      if (isLocked(next)) { render(next); return; }
+      next.answers[index] = value;
+      write(next);
+      updateProgress();
+      renderFeedback();
+    } catch {
+      renderStorageError();
+    }
+  }
+
+  function make(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function button(label, className, click) {
+    const item = make('button', className, label);
+    item.type = 'button';
+    item.addEventListener('click', click);
+    return item;
+  }
+
+  function createQuestion(question, index) {
+    const number = index + 1;
+    const card = make(question.kind === 'choice' ? 'fieldset' : 'div', 'question');
+    card.tabIndex = -1;
+    card.id = `q-${number}`;
+    const label = question.kind === 'order' ? 'Xếp các cụm thành câu hỏi.' : question.prompt;
+    const title = make('p', 'question-title');
+    title.id = `title-${number}`;
+    const titleText = make('span', '', label);
+    titleText.lang = question.kind === 'order' || label.startsWith('Chọn') ? 'vi' : 'en';
+    title.append(make('span', 'number', `Câu ${number}`), titleText);
+    if (question.kind === 'choice') card.append(make('legend', '', `Câu ${number}. ${question.prompt}`));
+    card.append(title);
+    const describedBy = question.cue ? `cue-${number}` : undefined;
+    if (question.cue) {
+      const cue = make('p', 'cue');
+      cue.append(make('span', '', 'Trả lời: '));
+      const english = make('span', '', question.cue);
+      english.lang = 'en';
+      cue.append(english);
+      cue.id = describedBy;
+      card.append(cue);
+    }
+    const feedback = make('p', 'feedback', 'Câu này sai.');
+    feedback.hidden = true;
+    let apply;
+
+    if (question.kind === 'choice') {
+      const choices = make('div', 'choices');
+      if (describedBy) card.setAttribute('aria-describedby', describedBy);
+      const radios = question.options.map(option => {
+        const wrapper = make('label', 'option');
+        const radio = make('input');
+        radio.type = 'radio';
+        radio.name = `question-${number}`;
+        radio.value = option;
+        radio.addEventListener('change', () => updateDraft(index, radio.value));
+        const word = make('span', '', option);
+        word.lang = 'en';
+        wrapper.append(radio, word);
+        choices.append(wrapper);
+        return radio;
+      });
+      apply = (value, locked) => radios.forEach(radio => {
+        radio.checked = radio.value === value;
+        radio.disabled = locked;
+      });
+      card.append(choices);
+    } else if (question.kind === 'fill') {
+      const input = make('input', 'fill');
+      input.type = 'text';
+      input.maxLength = 50;
+      input.spellcheck = false;
+      input.autocomplete = 'off';
+      input.autocapitalize = 'off';
+      input.lang = 'en';
+      input.setAttribute('aria-labelledby', title.id);
+      if (describedBy) input.setAttribute('aria-describedby', describedBy);
+      input.addEventListener('input', () => updateDraft(index, input.value));
+      input.addEventListener('keydown', event => { if (event.key === 'Enter') event.preventDefault(); });
+      apply = (value, locked) => {
+        input.value = value || '';
+        input.disabled = locked;
+      };
+      card.append(input);
+    } else {
+      let selected = [];
+      const assembly = make('div', 'assembly');
+      assembly.setAttribute('role', 'group');
+      assembly.setAttribute('aria-labelledby', title.id);
+      if (describedBy) assembly.setAttribute('aria-describedby', describedBy);
+      const tray = make('div', 'tray');
+      tray.setAttribute('aria-live', 'polite');
+      tray.setAttribute('aria-label', 'Câu em đã xếp');
+      const tiles = make('div', 'tiles');
+      const appendTile = tileIndex => {
+        const next = [...selected, tileIndex];
+        if (isLocked(state)) return;
+        apply(next, false);
+        updateDraft(index, next);
+        const nextTile = tileButtons.find(tile => !tile.disabled);
+        (nextTile || undo).focus();
+      };
+      const tileButtons = question.tokens.map((token, tileIndex) => {
+        const tile = button(token, '', () => appendTile(tileIndex));
+        tile.lang = 'en';
+        tiles.append(tile);
+        return tile;
+      });
+      const orderActions = make('div', 'order-actions');
+      const changeOrder = next => {
+        if (isLocked(state)) return;
+        apply(next, false);
+        updateDraft(index, next);
+        if (!next.length) tileButtons[0].focus();
+      };
+      const undo = button('Lùi một cụm', '', () => changeOrder(selected.slice(0, -1)));
+      const reset = button('Xếp lại', '', () => changeOrder([]));
+      orderActions.append(undo, reset);
+      assembly.append(tray, tiles, orderActions);
+      card.append(assembly);
+      apply = (value, locked) => {
+        selected = Array.isArray(value) ? value : [];
+        const partial = selected.map(tileIndex => question.tokens[tileIndex]).join(' ');
+        tray.textContent = partial ? partial[0].toUpperCase() + partial.slice(1) + (selected.length === question.tokens.length ? '?' : '') : 'Bấm vào các cụm bên dưới để xếp câu.';
+        tray.lang = partial ? 'en' : 'vi';
+        tileButtons.forEach((tile, tileIndex) => { tile.disabled = locked || selected.includes(tileIndex); });
+        undo.disabled = reset.disabled = locked || !selected.length;
+      };
+    }
+
+    card.append(feedback);
+    controls.push({ card, feedback, apply });
+    return card;
+  }
+
+  function formatAnswer(question, value) {
+    if (question.kind !== 'order') return typeof value === 'string' ? value.trim() : '';
+    if (!Array.isArray(value) || value.length === 0) return '';
+    const text = value.map(index => question.tokens[index]).join(' ');
+    return text[0].toUpperCase() + text.slice(1) + (value.length === question.tokens.length ? '?' : '');
+  }
+
+  function answered(question, value) {
+    return question.kind === 'order'
+      ? Array.isArray(value) && value.length === question.tokens.length
+      : Boolean(formatAnswer(question, value));
+  }
+
+  function normalized(value) {
+    return value.trim().toLowerCase().replace(/[?.!]+$/u, '').trim().replace(/\s+/gu, ' ');
+  }
+
+  function score(answers) {
+    const wrong = questions.flatMap((question, index) =>
+      normalized(formatAnswer(question, answers[index])) === normalized(question.answer) ? [] : [index]);
+    return { correct: questions.length - wrong.length, wrong };
+  }
+
+  function grade(correct) {
+    return String(correct * 10 / questions.length).replace('.', ',');
+  }
+
+  function updateProgress() {
+    if (practice) {
+      const left = isLocked(state) ? 0 : maxAttempts - state.attempts.length;
+      counter.textContent = `Đã nộp ${state.attempts.length}/${maxAttempts} lượt · Còn ${left} lượt`;
+    } else {
+      const count = questions.filter((question, index) => answered(question, state.answers[index])).length;
+      counter.textContent = isLocked(state) ? 'Đã nộp 1/1 lượt' : `Đã làm ${count}/${questions.length} câu`;
+    }
+  }
+
+  function renderFeedback() {
+    const latest = practice ? state.attempts.at(-1) : null;
+    controls.forEach(({ card, feedback }, index) => {
+      const wrong = Boolean(latest?.wrong.includes(index));
+      feedback.hidden = !wrong;
+      card.classList.toggle('wrong', wrong);
+    });
+  }
+
+  function renderStatus() {
+    const locked = isLocked(state);
+    status.replaceChildren();
+    status.hidden = true;
+    status.className = 'result';
+
+    if (!practice && locked) {
+      status.hidden = false;
+      status.append(make('h2', '', 'Bạn đã hoàn thành, tải file đáp án và gửi vào Zalo Đăng'));
+      status.append(make('p', 'done-note', 'Nếu tệp chưa tải xuống, bấm nút bên dưới để tải lại bản đã nộp.'));
+      const actions = make('div', 'actions');
+      actions.append(button('Tải file đáp án', '', downloadSubmission));
+      status.append(actions);
+      return;
+    }
+
+    const latest = state.attempts.at(-1);
+    if (!practice || !latest) return;
+    const best = Math.max(...state.attempts.map(attempt => attempt.correct));
+    const passed = best >= passCount;
+    status.hidden = false;
+    status.classList.toggle('fail', locked && !passed);
+    status.append(make('h2', '', passed ? 'Đạt ôn tập' : locked ? 'Không đạt sau 2 lượt' : `Kết quả lượt ${state.attempts.length}`));
+    const points = make('p', 'score', grade(best));
+    points.append(make('small', '', '/10'));
+    status.append(points, make('p', '', `Cao nhất ${best}/${questions.length} câu đúng · Lượt vừa nộp ${grade(latest.correct)}/10`));
+    if (passed) {
+      status.append(make('p', '', 'Hãy chụp màn hình gửi điểm vào Zalo Đăng.'));
+      status.append(make('p', '', 'Chụp luôn phần ghi chép trong vở và gửi cùng ảnh điểm để Đăng gửi đề kiểm tra.'));
+    } else if (locked) {
+      status.append(make('p', '', 'Gửi ảnh kết quả và ảnh phần ghi chép trong vở vào Zalo Đăng.'));
+    } else {
+      status.append(make('p', '', 'Xem các câu được đánh dấu sai, mở lại phần tham khảo rồi sửa trước khi dùng lượt cuối.'));
+    }
+    if (latest.wrong.length) status.append(make('p', 'done-note', `Câu sai ở lượt vừa nộp: ${latest.wrong.map(index => index + 1).join(', ')}.`));
+  }
+
+  function render(next) {
+    state = next;
+    const locked = isLocked(state);
+    controls.forEach(({ apply }, index) => apply(state.answers[index], locked));
+    form.hidden = !practice && locked;
+    submitButton.hidden = locked;
+    if (practice) {
+      ack.checked = state.notes;
+      ack.disabled = locked;
+      gateHint.hidden = locked || (state.prep && state.notes);
+    }
+    updateProgress();
+    renderStatus();
+    renderFeedback();
+  }
+
+  function activateTab(panelName, moveFocus = false) {
+    const panels = [[document.querySelector('#tab-guide'), document.querySelector('#guide')], [document.querySelector('#tab-activity'), activity]];
+    for (const [tab, panel] of panels) {
+      const active = panel.id === panelName;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panel.hidden = !active;
+      if (active && moveFocus) tab.focus();
+    }
+  }
+
+  function changePreparation(key, value) {
+    try {
+      const next = read();
+      if (isLocked(next)) { render(next); return; }
+      next[key] = value;
+      write(next);
+      gateHint.hidden = state.prep && state.notes;
+      if (state.prep && state.notes) document.querySelector('#guide-required').hidden = true;
+      message.textContent = '';
+    } catch {
+      activateTab('activity');
+      renderStorageError();
+    }
+  }
+
+  function report(submission) {
+    const timestamp = new Date(submission.submittedAt);
+    const vietnamTime = new Intl.DateTimeFormat('vi-VN', {
+      timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'medium',
+    }).format(timestamp);
+    const lines = [
+      'BÀI NỘP KIỂM TRA · WH-QUESTIONS',
+      'Tiếng Anh 8 Global Success · Unit 4 · Ethnic Groups of Viet Nam',
+      `Mã buổi: ${session}`,
+      `Ngày học dự kiến: ${lessonDate.split('-').reverse().join('/')}`,
+      `Ngày giờ nộp (Việt Nam): ${vietnamTime}`,
+      `Mã bài nộp: ${submission.id}`,
+      '',
+      `Điểm: ${grade(submission.correct)}/10 (${submission.correct}/${questions.length} câu đúng)`,
+      'Mỗi câu 0,5 điểm. Một kỹ năng đạt từ 4/5 câu đúng.',
+      '',
+      'KẾT QUẢ THEO KIẾN THỨC',
+    ];
+    const wrongSet = new Set(submission.wrong);
+    const needReview = [];
+    for (const [key, description] of Object.entries(skills)) {
+      const indices = questions.flatMap((question, index) => question.skill === key ? [index] : []);
+      const mistakes = indices.filter(index => wrongSet.has(index));
+      const correct = indices.length - mistakes.length;
+      const passed = correct >= 4;
+      if (!passed) needReview.push(description);
+      lines.push(`- ${description} · ${correct}/${indices.length} · ${passed ? 'Đạt' : 'Cần học lại'}`);
+      if (mistakes.length) lines.push(`  Câu sai: ${mistakes.map(index => index + 1).join(', ')}`);
+    }
+    lines.push('', 'TIN NHẮN GỬI PHỤ HUYNH',
+      `Hôm nay em kiểm tra câu hỏi Wh-questions (Unit 4 lớp 8) và đạt ${grade(submission.correct)}/10.${needReview.length ? ` Phần cần học lại: ${needReview.join(', ')}.` : ' Em đã đạt ở cả bốn nhóm kỹ năng.'}`,
+      '', 'ĐỀ KIỂM TRA VÀ PHẦN EM ĐÃ LÀM');
+    questions.forEach((question, index) => {
+      lines.push('', `${index + 1}. ${question.kind === 'order' ? `Xếp câu: ${question.tokens.join(' / ')}` : question.prompt}`);
+      if (question.cue) lines.push(`   Gợi ý trả lời: ${question.cue}`);
+      if (question.options) lines.push(`   Lựa chọn: ${question.options.join(' | ')}`);
+      lines.push(`   Em nộp: ${formatAnswer(question, submission.answers[index])} (${wrongSet.has(index) ? 'Sai' : 'Đúng'})`);
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  function downloadSubmission() {
+    if (!state.submission) return;
+    const blob = new Blob(['\ufeff', report(state.submission)], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${session}-bai-nop-${state.submission.id}.txt`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy) return;
+    busy = true;
+    message.textContent = '';
+    try {
+      const outcome = await exclusive(() => {
+        const next = read();
+        if (isLocked(next)) return { next };
+        if (practice && (!next.prep || !next.notes)) return { next, needsPreparation: true };
+        const missing = questions.findIndex((question, index) => !answered(question, next.answers[index]));
+        if (missing !== -1) return { next, missing };
+        const previous = next.attempts.at(-1);
+        const signature = JSON.stringify(questions.map((question, index) => normalized(formatAnswer(question, next.answers[index]))));
+        if (practice && previous?.signature === signature) return { next, unchanged: true };
+        const result = score(next.answers);
+        if (practice) next.attempts.push({ ...result, signature });
+        else {
+          const now = new Date();
+          next.submission = {
+            ...result,
+            submittedAt: now.toISOString(),
+            id: now.getTime().toString(36),
+            answers: next.answers,
+          };
+        }
+        write(next);
+        return { next, submitted: true };
+      });
+      render(outcome.next);
+      if (outcome.needsPreparation) {
+        activateTab('guide', true);
+        document.querySelector('#guide-required').hidden = false;
+        document.querySelector('#guide-required').scrollIntoView({ block: 'center' });
+        return;
+      }
+      if (outcome.missing !== undefined) {
+        const number = outcome.missing + 1;
+        message.textContent = `Em còn câu ${number} chưa làm xong.`;
+        controls[outcome.missing].card.focus();
+        return;
+      }
+      if (outcome.unchanged) {
+        message.textContent = 'Hãy sửa bài theo các câu được đánh dấu sai trước khi nộp lượt cuối.';
+        return;
+      }
+      if (!status.hidden) status.focus();
+      if (!practice && outcome.submitted) downloadSubmission();
+    } catch {
+      renderStorageError();
+    } finally {
+      busy = false;
+    }
+  });
+
+  if (practice) {
+    const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab.getAttribute('aria-controls')));
+      tab.addEventListener('keydown', event => {
+        const moves = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 };
+        if (!(event.key in moves)) return;
+        event.preventDefault();
+        activateTab(tabs[moves[event.key]].getAttribute('aria-controls'), true);
+      });
+    });
+    prepLink.addEventListener('click', () => changePreparation('prep', true));
+    ack.addEventListener('change', () => changePreparation('notes', ack.checked));
+    document.querySelector('#start').addEventListener('click', () => activateTab('activity', true));
+  }
+
+  questions.forEach((question, index) => document.querySelector(`#items-${question.kind}`).append(createQuestion(question, index)));
+  window.addEventListener('storage', event => {
+    if (event.key !== storageKey && event.key !== null) return;
+    try { render(read()); } catch { renderStorageError(); }
+  });
+
+  try {
+    const initial = read();
+    write(initial);
+    render(initial);
+    if (practice && initial.attempts.length) activateTab('activity');
+  } catch {
+    if (practice) activateTab('activity');
+    renderStorageError();
+  }
+})();
+</script>
+</body>
+</html>

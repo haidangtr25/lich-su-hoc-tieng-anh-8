@@ -1,0 +1,15 @@
+# Lịch sử gia sư Tiếng Anh 8
+
+Mỗi tuần có hai buổi. Một buổi ôn ngữ pháp của unit đang học, một buổi ôn kiến thức cũ.
+
+| Ngày học | Nội dung | Tài liệu | Điểm kiểm tra và phần cần học lại |
+| --- | --- | --- | --- |
+| Chưa ghi ngày | Ôn kiến thức cũ: hiện tại đơn | | Chưa có điểm ghi nhận |
+| Chưa ghi ngày | Ôn từ vựng Unit 4 | | Chưa có điểm ghi nhận |
+| 29/11/2026 | Unit 4 · Wh-questions | [Bài ôn](2026-11-29-01-on-tap-wh-questions-unit-4.html) · [Đề kiểm tra](2026-11-29-02-kiem-tra-wh-questions-unit-4.html) | Chờ bài nộp |
+
+## Ghi kết quả một buổi
+
+1. Học sinh gửi ảnh điểm ôn, ảnh vở và tệp `.txt` từ bài kiểm tra qua Zalo Đăng.
+2. Đăng lưu tệp `.txt` vào kho này. Tệp có ngày giờ nộp, đề, điểm, các câu sai và kết quả theo kỹ năng. Mỗi kỹ năng đạt từ 4/5 câu đúng.
+3. Cập nhật điểm và gắn liên kết đến tệp bài nộp ở dòng của buổi học. Dùng mục **TIN NHẮN GỬI PHỤ HUYNH** trong tệp để báo điểm dù kết quả thế nào.
