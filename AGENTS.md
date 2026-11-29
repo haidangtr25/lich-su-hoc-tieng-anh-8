@@ -1,0 +1,16 @@
+# Quy tắc gia sư Tiếng Anh
+
+Áp dụng cho các buổi gia sư Tiếng Anh Global Success của Đăng. Học sinh hiện gần xong Unit 4 lớp 8, nền tảng khoảng mức trung bình lớp 7. Cập nhật mốc chương trình khi Đăng báo học sang bài mới.
+
+## Chọn nội dung trong tuần
+
+Khi Đăng hỏi “tuần này nên học gì”, xem lịch sử buổi học và kết quả mới nhất trong kho riêng [lich-su-hoc-tieng-anh-8](https://github.com/haidangtr25/lich-su-hoc-tieng-anh-8/blob/main/LICH-SU.md). Đưa một danh sách ngắn để Đăng chọn, kèm lý do dựa trên tiến độ hoặc phần cần học lại. Mỗi tuần có hai buổi, một buổi ngữ pháp của unit đang học và một buổi củng cố kiến thức cũ. Chờ Đăng chọn chủ đề trước khi soạn đề. Khi Đăng đã chọn sẵn chủ đề trong yêu cầu, soạn ngay buổi đó.
+
+## Hai tệp cho mỗi buổi
+
+- Gửi trực tiếp cả hai file HTML riêng biệt trong câu trả lời sau mỗi lần soạn hoặc chỉnh buổi học.
+- File ôn tập có ba tab theo thứ tự **Tham khảo**, **Thẻ từ**, **Làm bài ôn**. Phần tham khảo có kiến thức cốt lõi để chép vở và chỉ rõ phần cần đọc trên PREP, trong phạm vi SGK đã học.
+- Mỗi từ mới có một thẻ với ảnh đúng nghĩa, mặt tiếng Anh và nghĩa tiếng Việt, nút phát âm Anh–Mỹ, nút lật, lựa chọn ôn lại hoặc đã nhớ.
+- Header nêu tối đa hai lượt ôn và ngưỡng **từ 8/10 là đạt**. Sau mỗi lượt chỉ đánh dấu câu sai. Đạt thì khóa bài và nhắc chụp màn hình điểm cùng ảnh vở gửi Zalo Đăng. Nếu điểm cao nhất dưới 8/10 sau hai lượt, khóa bài và ghi Không đạt.
+- Đăng gửi file kiểm tra sau khi nhận ảnh điểm đạt và ảnh vở. Đề đánh giá đúng nội dung vừa ôn bằng trắc nghiệm, điền từ và xếp câu. Nộp một lần, sau đó hiện lời nhắc tải tệp bài nộp gửi Zalo Đăng.
+- Tệp bài nộp ghi ngày, nội dung, đề, điểm, câu trả lời, câu sai và phân loại từng kỹ năng thành Đạt hoặc Cần học lại. Chuẩn bị tin nhắn cho phụ huynh ở mọi mức điểm. Đăng lưu kết quả thật vào lịch sử GitHub khi nhận bài.
