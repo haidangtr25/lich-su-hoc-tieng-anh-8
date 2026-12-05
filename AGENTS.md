@@ -23,3 +23,8 @@ Khi Đăng hỏi “tuần này nên học gì”, xem lịch sử buổi học 
 - Mở URL PREP được nhúng trong từng file ôn đã xuất. Đối chiếu tiêu đề trang sau khi chuyển hướng và mục cần đọc với chủ đề, tên bài và hướng dẫn trong file.
 - Mở từng liên kết gửi trong chat và bấm từng nút tải. Đối chiếu tên file và tiêu đề bên trong với đúng buổi và đúng loại bài. Nếu dùng trang tải chung, xác nhận nội dung của từng file tải trùng với bản HTML mới nhất.
 - Đối chiếu liên kết trong LICH-SU.md với thư mục và tên file thực trên GitHub. Nếu phát hiện link trỏ nhầm, sửa ở nguồn rồi xuất lại và kiểm tra lại trước khi gửi.
+
+## Gửi link tải sau mỗi prompt
+
+- Trong mọi phản hồi về gia sư, luôn kèm một link đến trang tải bốn file HTML của hai buổi hiện tại. Ngoại lệ là lúc đang đưa hoặc bàn danh sách chủ đề để Đăng chọn trước khi soạn.
+- Khi vừa sửa bài, cập nhật trang tải để cả bốn nút trỏ đúng bản mới nhất và kiểm tra trước khi gửi.
