@@ -17,3 +17,9 @@ Khi Đăng hỏi “tuần này nên học gì”, xem lịch sử buổi học 
 
 - Gom hai file HTML của từng buổi vào cùng một thư mục trên máy và trên GitHub. Đặt tên theo mẫu **DD-MM - Nội dung ôn** và cập nhật các liên kết trong lịch sử.
 - Mỗi file ôn có đúng 10 thẻ và 10 ảnh minh họa theo chủ đề. Mặt đầu có nghĩa tiếng Việt và ô nhập với chữ mờ “dịch đoạn trên”. Chỉ bật nút Lật thẻ khi đã nhập. Sau khi lật, hiện cách viết tiếng Anh và tô đỏ ô nếu câu trả lời không khớp. Sau mỗi lần chỉnh, cập nhật trang tải đủ bốn file của hai buổi.
+
+## Kiểm tra liên kết trước khi gửi
+
+- Mở URL PREP được nhúng trong từng file ôn đã xuất. Đối chiếu tiêu đề trang sau khi chuyển hướng và mục cần đọc với chủ đề, tên bài và hướng dẫn trong file.
+- Mở từng liên kết gửi trong chat và bấm từng nút tải. Đối chiếu tên file và tiêu đề bên trong với đúng buổi và đúng loại bài. Nếu dùng trang tải chung, xác nhận nội dung của từng file tải trùng với bản HTML mới nhất.
+- Đối chiếu liên kết trong LICH-SU.md với thư mục và tên file thực trên GitHub. Nếu phát hiện link trỏ nhầm, sửa ở nguồn rồi xuất lại và kiểm tra lại trước khi gửi.
