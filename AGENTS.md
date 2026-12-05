@@ -16,3 +16,4 @@ Khi Đăng hỏi “tuần này nên học gì”, xem lịch sử buổi học 
 - Tệp bài nộp ghi ngày, nội dung, đề, điểm, câu trả lời, câu sai và phân loại từng kỹ năng thành Đạt hoặc Cần học lại. Chuẩn bị tin nhắn cho phụ huynh ở mọi mức điểm. Đăng lưu kết quả thật vào lịch sử GitHub khi nhận bài.
 
 - Gom hai file HTML của từng buổi vào cùng một thư mục trên máy và trên GitHub. Đặt tên theo mẫu **DD-MM - Nội dung ôn** và cập nhật các liên kết trong lịch sử.
+- Mỗi file ôn có đúng 10 thẻ và 10 ảnh minh họa theo chủ đề. Mặt đầu có nghĩa tiếng Việt và ô nhập với chữ mờ “dịch đoạn trên”. Chỉ bật nút Lật thẻ khi đã nhập. Sau khi lật, hiện cách viết tiếng Anh và tô đỏ ô nếu câu trả lời không khớp. Sau mỗi lần chỉnh, cập nhật trang tải đủ bốn file của hai buổi.
