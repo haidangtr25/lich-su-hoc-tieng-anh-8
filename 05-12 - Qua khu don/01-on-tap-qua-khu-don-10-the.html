@@ -148,14 +148,15 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
   <section id="vocab" role="tabpanel" aria-labelledby="tab-vocab" tabindex="0" hidden>
   <article class="card deck">
     <header class="deck-head">
-      <div><h2>Thời gian rảnh · Unit 1</h2><p>Nhìn ảnh, đọc nghĩa và thử nói từ tiếng Anh trước khi lật thẻ.</p></div>
+      <div><h2>Thời gian rảnh · Unit 1</h2><p>Nhìn ảnh, đọc nghĩa và gõ bản dịch tiếng Anh. Sau đó bấm Lật thẻ để chấm.</p></div>
       <div class="deck-meter"><strong id="vocab-status" role="status"></strong><progress id="vocab-progress" max="10" value="0" aria-label="Số từ đã nhớ"></progress></div>
     </header>
     <div id="flashcard" class="flashcard">
       <figure><img id="vocab-image" alt=""></figure>
       <div class="card-copy">
         <h3 id="vocab-meaning"></h3>
-        <input id="vocab-answer" class="fill" aria-label="Dịch đoạn trên" placeholder="dịch đoạn trên" autocomplete="off" spellcheck="false" lang="en">
+        <label for="vocab-answer">Gõ từ hoặc cụm từ tiếng Anh</label>
+        <input id="vocab-answer" class="fill" placeholder="dịch đoạn trên" autocomplete="off" spellcheck="false" lang="en">
         <p id="vocab-feedback" role="status" hidden></p>
         <p id="vocab-word" lang="en-US" aria-live="polite" hidden></p>
         <div class="actions"><button type="button" id="card-flip" disabled>Lật thẻ</button><button type="button" id="card-audio-btn" class="secondary" hidden>Nghe giọng Mỹ</button></div>
