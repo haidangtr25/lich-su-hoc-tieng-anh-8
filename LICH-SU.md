@@ -9,6 +9,8 @@ Mỗi tuần có hai buổi. Một buổi ôn ngữ pháp của unit đang học
 | 29/11/2026 | Unit 4 · Wh-questions | [Bài ôn](29-11%20-%20Wh-questions%20Unit%204/01-on-tap-wh-questions-unit-4.html) · [Đề kiểm tra](29-11%20-%20Wh-questions%20Unit%204/02-kiem-tra-wh-questions-unit-4.html) | Chờ bài nộp |
 | 05/12/2026 (soạn bài) | Ôn kiến thức cũ: Quá khứ đơn | [Bài ôn](05-12%20-%20Qua%20khu%20don/01-on-tap-qua-khu-don-10-the.html) · [Đề kiểm tra](05-12%20-%20Qua%20khu%20don/02-kiem-tra-qua-khu-don.html) | Chờ bài nộp |
 | 05/12/2026 (soạn bài) | Tương lai đơn | [Bài ôn](05-12%20-%20Tuong%20lai%20don/01-on-tap-tuong-lai-don-10-the.html) · [Đề kiểm tra](05-12%20-%20Tuong%20lai%20don/02-kiem-tra-tuong-lai-don.html) | Chờ bài nộp |
+| 10/12/2026 (soạn bài) | Ôn thi 30/12 · Câu đơn và câu ghép | [Bài ôn](10-12%20-%20Cau%20don%20va%20cau%20ghep/01-on-tap-cau-don-cau-ghep.html) · [Đề kiểm tra](10-12%20-%20Cau%20don%20va%20cau%20ghep/02-kiem-tra-cau-don-cau-ghep.html) | Chờ bài nộp |
+| 10/12/2026 (soạn bài) | Ôn thi 30/12 · Câu điều kiện loại 1 | [Bài ôn](10-12%20-%20Cau%20dieu%20kien%20loai%201/01-on-tap-cau-dieu-kien-loai-1.html) · [Đề kiểm tra](10-12%20-%20Cau%20dieu%20kien%20loai%201/02-kiem-tra-cau-dieu-kien-loai-1.html) | Chờ bài nộp |
 
 ## Ghi kết quả một buổi
 
