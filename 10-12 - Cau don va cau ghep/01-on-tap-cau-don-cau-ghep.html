@@ -109,7 +109,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
 #vocab-answer[aria-invalid=true]{border-color:#af2d27;background:#fff0ef;color:#9c201b}
 .vocab-mismatch{color:#9c201b;font-weight:700}
 .vocab-match{color:#235f36;font-weight:700}
-</style>
+.vocab-preview>ol{padding-left:1.5rem;display:grid;gap:.75rem}.vocab-preview>ol>li{padding:.55rem .7rem;background:#f2f8f5;border-radius:.55rem}.vocab-preview ul{padding-left:1.1rem}.vocab-preview li p{margin:.35rem 0 0;color:#234638}</style>
 </head>
 <body class="practice">
 <header class="hero">
@@ -146,9 +146,9 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
   </article>
 </section>
   <section id="vocab" role="tabpanel" aria-labelledby="tab-vocab" tabindex="0" hidden>
-  <article class="card deck">
+  <article class="card vocab-preview" aria-labelledby="vocab-preview-title"><h2 id="vocab-preview-title">10 từ trong đề cương</h2><p>Đọc từ và câu ví dụ, rồi cuộn xuống phần quiz để tự dịch.</p><ol><li><ul><li><strong lang="en">social media</strong> <small>(n)</small> — mạng xã hội</li><li><strong lang="en">teenagers</strong> <small>(n)</small> — thanh thiếu niên</li></ul><p lang="en">Many teenagers use social media, but Lan prefers to call her friends.</p></li><li><ul><li><strong lang="en">flight tickets</strong> <small>(n)</small> — vé máy bay (số nhiều)</li><li><strong lang="en">gloves</strong> <small>(n)</small> — găng tay (số nhiều)</li></ul><p lang="en">I packed my gloves, and Dad booked our flight tickets.</p></li><li><ul><li><strong lang="en">trash bags</strong> <small>(n)</small> — túi đựng rác (số nhiều)</li><li><strong lang="en">park entrance</strong> <small>(n)</small> — lối vào công viên</li></ul><p lang="en">Meet us at the park entrance, and please bring two trash bags.</p></li><li><ul><li><strong lang="en">food market</strong> <small>(n)</small> — chợ bán đồ ăn</li><li><strong lang="en">deadline</strong> <small>(n)</small> — hạn chót</li></ul><p lang="en">The deadline is at noon, so we will visit the food market afterward.</p></li><li><ul><li><strong lang="en">umbrella</strong> <small>(n)</small> — cái ô / dù</li><li><strong lang="en">website</strong> <small>(n)</small> — trang web</li></ul><p lang="en">I checked the weather website, so I brought an umbrella.</p></li></ol></article><article class="card deck">
     <header class="deck-head">
-      <div><h2>Từ vựng đề cương</h2><p>Nhìn ảnh, đọc nghĩa và gõ bản dịch tiếng Anh. Sau đó bấm Lật thẻ để chấm.</p></div>
+      <div><h2>Quiz thẻ từ</h2><p>Nhìn ảnh, đọc nghĩa và gõ bản dịch tiếng Anh. Sau đó bấm Lật thẻ để chấm.</p></div>
       <div class="deck-meter"><strong id="vocab-status" role="status"></strong><progress id="vocab-progress" max="10" value="0" aria-label="Số từ đã nhớ"></progress></div>
     </header>
     <div id="flashcard" class="flashcard">

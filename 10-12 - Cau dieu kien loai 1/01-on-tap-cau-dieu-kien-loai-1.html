@@ -109,7 +109,7 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
 #vocab-answer[aria-invalid=true]{border-color:#af2d27;background:#fff0ef;color:#9c201b}
 .vocab-mismatch{color:#9c201b;font-weight:700}
 .vocab-match{color:#235f36;font-weight:700}
-</style>
+.vocab-preview>ol{padding-left:1.5rem;display:grid;gap:.75rem}.vocab-preview>ol>li{padding:.55rem .7rem;background:#f2f8f5;border-radius:.55rem}.vocab-preview ul{padding-left:1.1rem}.vocab-preview li p{margin:.35rem 0 0;color:#234638}</style>
 </head>
 <body class="practice">
 <header class="hero">
@@ -146,9 +146,9 @@ button.secondary,.button.secondary,.tiles button,.order-actions button{color:var
   </article>
 </section>
   <section id="vocab" role="tabpanel" aria-labelledby="tab-vocab" tabindex="0" hidden>
-  <article class="card deck">
+  <article class="card vocab-preview" aria-labelledby="vocab-preview-title"><h2 id="vocab-preview-title">10 từ trong đề cương</h2><p>Đọc từ và câu ví dụ, rồi cuộn xuống phần quiz để tự dịch.</p><ol><li><ul><li><strong lang="en">picnic</strong> <small>(n)</small> — buổi dã ngoại</li><li><strong lang="en">festival</strong> <small>(n)</small> — lễ hội</li></ul><p lang="en">If the festival ends early, we will have a picnic by the river.</p></li><li><ul><li><strong lang="en">lantern</strong> <small>(n)</small> — đèn lồng</li><li><strong lang="en">cattle</strong> <small>(n)</small> — đàn bò / gia súc họ bò</li></ul><p lang="en">If it gets dark before we feed the cattle, we will take a lantern.</p></li><li><ul><li><strong lang="en">grasslands</strong> <small>(n)</small> — đồng cỏ (số nhiều)</li><li><strong lang="en">crops</strong> <small>(n)</small> — cây trồng (số nhiều)</li></ul><p lang="en">If the grasslands get too dry, the farmers will need more water for their crops.</p></li><li><ul><li><strong lang="en">pagoda</strong> <small>(n)</small> — chùa</li><li><strong lang="en">flower</strong> <small>(n)</small> — bông hoa</li></ul><p lang="en">If we visit the pagoda on Sunday, Mai will bring a flower.</p></li><li><ul><li><strong lang="en">truck</strong> <small>(n)</small> — xe tải</li><li><strong lang="en">harvest season</strong> <small>(n)</small> — mùa thu hoạch</li></ul><p lang="en">If the truck arrives on time, we will use it to carry the rice during the harvest season.</p></li></ol></article><article class="card deck">
     <header class="deck-head">
-      <div><h2>Từ vựng đề cương</h2><p>Nhìn ảnh, đọc nghĩa và gõ bản dịch tiếng Anh. Sau đó bấm Lật thẻ để chấm.</p></div>
+      <div><h2>Quiz thẻ từ</h2><p>Nhìn ảnh, đọc nghĩa và gõ bản dịch tiếng Anh. Sau đó bấm Lật thẻ để chấm.</p></div>
       <div class="deck-meter"><strong id="vocab-status" role="status"></strong><progress id="vocab-progress" max="10" value="0" aria-label="Số từ đã nhớ"></progress></div>
     </header>
     <div id="flashcard" class="flashcard">
