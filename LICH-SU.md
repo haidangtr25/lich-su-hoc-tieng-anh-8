@@ -11,6 +11,11 @@ Mỗi tuần có hai buổi. Một buổi ôn ngữ pháp của unit đang học
 | 05/12/2026 (soạn bài) | Tương lai đơn | [Bài ôn](05-12%20-%20Tuong%20lai%20don/01-on-tap-tuong-lai-don-10-the.html) · [Đề kiểm tra](05-12%20-%20Tuong%20lai%20don/02-kiem-tra-tuong-lai-don.html) | Chờ bài nộp |
 | 10/12/2026 (soạn bài) | Ôn thi 30/12 · Câu đơn và câu ghép | [Bài ôn](10-12%20-%20Cau%20don%20va%20cau%20ghep/01-on-tap-cau-don-cau-ghep.html) · [Đề kiểm tra](10-12%20-%20Cau%20don%20va%20cau%20ghep/02-kiem-tra-cau-don-cau-ghep.html) | Chờ bài nộp |
 | 10/12/2026 (soạn bài) | Ôn thi 30/12 · Câu điều kiện loại 1 | [Bài ôn](10-12%20-%20Cau%20dieu%20kien%20loai%201/01-on-tap-cau-dieu-kien-loai-1.html) · [Đề kiểm tra](10-12%20-%20Cau%20dieu%20kien%20loai%201/02-kiem-tra-cau-dieu-kien-loai-1.html) | Chờ bài nộp |
+| 17/12/2026 (soạn bài) | Ôn thi 30/12 · Danh từ đếm được và không đếm được | [Ôn tập](17-12%20-%20Danh%20tu/01-on-tap-danh-tu.html) · [Kiểm tra](17-12%20-%20Danh%20tu/02-kiem-tra-danh-tu.html) | Chờ bài nộp |
+| 17/12/2026 (soạn bài) | Ôn thi 30/12 · Mạo từ a, an, the và Ø | [Ôn tập](17-12%20-%20Mao%20tu/01-on-tap-mao-tu.html) · [Kiểm tra](17-12%20-%20Mao%20tu/02-kiem-tra-mao-tu.html) | Chờ bài nộp |
+| 17/12/2026 (soạn bài) | Ôn thi 30/12 · Động từ chỉ sở thích | [Ôn tập](17-12%20-%20So%20thich/01-on-tap-so-thich.html) · [Kiểm tra](17-12%20-%20So%20thich/02-kiem-tra-so-thich.html) | Chờ bài nộp |
+| 17/12/2026 (soạn bài) | Ôn thi 30/12 · So sánh hơn của tính từ và trạng từ | [Ôn tập](17-12%20-%20So%20sanh%20hon/01-on-tap-so-sanh.html) · [Kiểm tra](17-12%20-%20So%20sanh%20hon/02-kiem-tra-so-sanh.html) | Chờ bài nộp |
+| 17/12/2026 (soạn bài) | Ôn thi 30/12 · Câu điều kiện loại 1 | [Ôn tập](17-12%20-%20Cau%20dieu%20kien%20loai%201/01-on-tap-dieu-kien.html) · [Kiểm tra](17-12%20-%20Cau%20dieu%20kien%20loai%201/02-kiem-tra-dieu-kien.html) | Chờ bài nộp |
 
 ## Ghi kết quả một buổi
 
