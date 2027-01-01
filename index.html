@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiến độ Ngữ pháp Global Success 6–9</title>
+  <style>
+    :root {
+      --bg: #f4f5f2;
+      --surface: #fcfcfa;
+      --surface-alt: #ecefe9;
+      --topbar: #283645;
+      --text: #263238;
+      --muted: #607078;
+      --border: #d7ddd6;
+      /* 3 soothing score tiers */
+      --t-high: #2f7a62;
+      --t-high-bg: #eaf4ef;
+      --t-high-bd: #a8d0bf;
+      --t-mid: #a6752b;
+      --t-mid-bg: #fdf6e7;
+      --t-mid-bd: #e7cfa0;
+      --t-low: #b5615b;
+      --t-low-bg: #f9efed;
+      --t-low-bd: #e2b8b3;
+      --accent: #4c83a3;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.45; }
+
+    /* Topbar */
+    .topbar { position: sticky; top: 0; z-index: 40; background: var(--topbar); color: #fff; border-bottom: 3px solid var(--t-high); box-shadow: 0 2px 10px rgba(0,0,0,.14); }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge { background: var(--t-high); color: #fff; font-family: var(--mono); font-weight: 800; font-size: 12.5px; padding: 5px 9px; border-radius: 6px; }
+    .brand h1 { margin: 0; font-size: 17px; font-weight: 700; }
+    .brand .sub { font-size: 11.5px; color: #a7b8c9; display: block; }
+    .search-wrap { flex: 1 1 220px; max-width: 380px; }
+    .search-input { width: 100%; border: 1px solid #3c4b5e; background: #1f2b38; color: #fff; border-radius: 6px; padding: 8px 11px; font-size: 14px; outline: none; }
+    .search-input::placeholder { color: #8da0b6; }
+    .search-input:focus { border-color: #6cb4d8; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 16px; }
+
+    /* Hero + Legend */
+    .hero { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .hero-left h2 { margin: 0 0 6px; font-size: 19px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill { font-family: var(--mono); font-size: 11px; font-weight: 700; color: #475569; background: #e2e8f0; padding: 2px 8px; border-radius: 999px; }
+    .hero-left p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .legend { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; font-weight: 700; }
+    .leg { padding: 3px 9px; border-radius: 999px; border: 1px solid; }
+    .leg.high { background: var(--t-high-bg); color: var(--t-high); border-color: var(--t-high-bd); }
+    .leg.mid { background: var(--t-mid-bg); color: var(--t-mid); border-color: var(--t-mid-bd); }
+    .leg.low { background: var(--t-low-bg); color: var(--t-low); border-color: var(--t-low-bd); }
+    .sync-note { margin-top: 6px; font-size: 12px; color: var(--muted); }
+    .sync-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .sync-note a:hover { text-decoration: underline; }
+
+    .overall-stat { min-width: 210px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; }
+    .overall-stat-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .overall-stat .big { font-size: 21px; font-weight: 800; color: var(--t-high); font-family: var(--mono); }
+    .overall-stat .label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .bar { width: 100%; height: 8px; background: #dde3de; border-radius: 999px; overflow: hidden; display: flex; }
+    .bar .seg-high { background: var(--t-high); height: 100%; }
+    .bar .seg-mid { background: #d4a14c; height: 100%; }
+
+    /* Grade Summary Cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; cursor: pointer; text-align: left; transition: border-color .15s, transform .1s; }
+    .card:hover { border-color: #94a3b8; transform: translateY(-1px); }
+    .card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(76,131,163,.24); background: #f5f9fb; }
+    .card-title { font-size: 13.5px; font-weight: 800; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .grade-chip { font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 5px; color: #fff; }
+    .card-nums { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-bottom: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .c-high { color: var(--t-high); font-weight: 700; }
+    .c-mid { color: var(--t-mid); font-weight: 700; }
+    .c-low { color: var(--t-low); font-weight: 700; }
+
+    /* Toolbar */
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; padding: 9px 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .btn { border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 6px; cursor: pointer; }
+    .btn:hover { background: var(--surface-alt); }
+    .btn.act-all { background: var(--topbar); color: #fff; border-color: var(--topbar); }
+    .btn.act-high { background: var(--t-high); color: #fff; border-color: var(--t-high); }
+    .btn.act-mid { background: var(--t-mid); color: #fff; border-color: var(--t-mid); }
+    .btn.act-low { background: var(--t-low); color: #fff; border-color: var(--t-low); }
+    .count-hint { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+    /* Big Grade Section */
+    .grade-sec { margin-bottom: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .grade-head { width: 100%; background: #eff2ee; border: 0; border-bottom: 1px solid var(--border); padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; text-align: left; }
+    .grade-head:hover { background: #e6ebe6; }
+    .grade-sec.collapsed .grade-body { display: none; }
+    .grade-sec.collapsed .grade-head { border-bottom-color: transparent; }
+    .grade-title { display: flex; align-items: center; gap: 9px; font-size: 16.5px; font-weight: 800; color: var(--text); flex-wrap: wrap; }
+    .grade-meta { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); flex-shrink: 0; }
+    .chev { display: inline-block; transition: transform .15s; font-size: 12px; color: var(--muted); }
+    .grade-sec:not(.collapsed) > .grade-head .chev { transform: rotate(180deg); }
+    .grade-body { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* Semester Block */
+    .sem-box { border: 1px solid var(--border); border-radius: 8px; background: #fafbf9; overflow: hidden; }
+    .sem-head { width: 100%; border: 0; background: #f2f5f1; border-bottom: 1px solid var(--border); padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; font-weight: 800; font-size: 14px; color: #2c3e50; }
+    .sem-box.collapsed .sem-body { display: none; }
+    .sem-box.collapsed .sem-head { border-bottom-color: transparent; }
+    .sem-box:not(.collapsed) > .sem-head .chev { transform: rotate(180deg); }
+    .sem-body { padding: 10px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+    /* Term Sub-section (Giữa kỳ / Cuối kỳ) */
+    .term-box { border: 1px solid #dfe5de; border-radius: 7px; background: #fff; padding: 9px 10px; }
+    .term-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--border); }
+    .term-title { font-size: 13px; font-weight: 800; color: #334155; }
+    .term-note { font-size: 11.5px; color: var(--muted); }
+    .term-list { display: flex; flex-direction: column; gap: 7px; }
+
+    /* Operation Row (3 score tiers) */
+    .op { border: 1px solid; border-left: 5px solid; border-radius: 6px; overflow: hidden; }
+    .op.tier-high { border-color: var(--t-high-bd); border-left-color: var(--t-high); background: var(--t-high-bg); }
+    .op.tier-mid { border-color: var(--t-mid-bd); border-left-color: var(--t-mid); background: var(--t-mid-bg); }
+    .op.tier-low { border-color: var(--t-low-bd); border-left-color: var(--t-low); background: var(--t-low-bg); }
+
+    .op-summary { width: 100%; border: 0; background: transparent; padding: 8px 10px; display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left; flex-wrap: wrap; }
+    .score-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 92px; padding: 4px 8px; border-radius: 4px; font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: #fff; flex-shrink: 0; }
+    .op.tier-high .score-pill { background: var(--t-high); }
+    .op.tier-mid .score-pill { background: var(--t-mid); }
+    .op.tier-low .score-pill { background: var(--t-low); }
+
+    .unit-tag { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: #334155; background: rgba(255,255,255,.82); border: 1px solid rgba(15,23,42,.12); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+    .op-statement { font-weight: 700; font-size: 13.5px; color: #0f172a; font-family: var(--mono); flex: 1 1 200px; }
+    .op-vi { font-size: 12.5px; color: #475569; }
+    .op-topic { font-size: 11.5px; color: #64748b; margin-left: auto; font-style: italic; }
+
+    .op-details { display: none; background: #fff; border-top: 1px solid rgba(15,23,42,.08); padding: 11px 13px; font-size: 13px; }
+    .op.open .op-details { display: block; }
+    .op.open .op-summary .chev { transform: rotate(180deg); }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 14px; margin-bottom: 10px; }
+    .detail-item .k { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; color: #64748b; }
+    .detail-item .v { color: #1e293b; font-size: 13px; }
+
+    .action-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .link-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1px solid transparent; }
+    .link-btn.primary { background: var(--accent); color: #fff; }
+    .link-btn.primary:hover { background: #3f6f8c; }
+    .link-btn.secondary { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
+    .link-btn.secondary:hover { background: #e2e8f0; }
+
+    .empty { background: var(--surface); border: 1px dashed #cbd5e1; border-radius: 10px; padding: 28px; text-align: center; color: var(--muted); }
+    footer { max-width: 1180px; margin: 8px auto 28px; padding: 0 16px; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 680px) {
+      .container { padding: 10px; }
+      .topbar-inner { padding: 10px 12px; }
+      .hero { padding: 13px 14px; }
+      .overall-stat { width: 100%; }
+      .op-topic { display: none; }
+      .op-statement { flex: 1 1 100%; }
+      .score-pill { min-width: 84px; font-size: 11px; }
+      .grade-body { padding: 8px; }
+      .sem-body { padding: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">GS 6–9</span>
+        <div>
+          <h1>Tiến độ Ngữ pháp Global Success</h1>
+          <span class="sub">Lớp 6 · 7 · 8 · 9 — Học kỳ 1 &amp; 2 (Giữa kỳ / Cuối kỳ)</span>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <input id="search" class="search-input" type="search" placeholder="Tìm chủ đề, unit, ngữ pháp (vd: past, unit 4, wish)..." />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h2>
+          Bảng theo dõi &amp; điểm ôn tập
+          <span class="pill">68 chủ điểm</span>
+          <span class="pill">100% có bài HTML</span>
+        </h2>
+        <p>Mở trên máy tính hoặc điện thoại đều gọn. Bấm vào từng dòng để mở bài <strong>Ôn tập</strong> hoặc <strong>tải HTML</strong>.</p>
+        <div class="legend">
+          <span class="leg high">🟢 Đạt: 8,0 – 10,0</span>
+          <span class="leg mid">🟡 Cần ôn thêm: 5,0 – 7,9</span>
+          <span class="leg low">🔴 Chưa làm / &lt; 5,0</span>
+        </div>
+        <div class="sync-note" id="sync-note">
+          Đang tải điểm từ <code>scores.json</code>... · <a href="LICH-SU.md">Lịch sử gia sư</a> · <a href="TIEN-DO-NGU-PHAP.md">Bản Markdown</a>
+        </div>
+      </div>
+      <div class="overall-stat">
+        <div class="overall-stat-top">
+          <span class="label">ĐẠT CHUẨN (≥ 8,0)</span>
+          <span class="big" id="overall-pct">0%</span>
+        </div>
+        <div class="bar"><span class="seg-high" id="bar-high" style="width:0%"></span><span class="seg-mid" id="bar-mid" style="width:0%"></span></div>
+        <div style="margin-top:6px;font-size:11.5px;color:#475569;font-family:var(--mono);" id="overall-count">0 đạt · 0 cần ôn · 68 chưa làm</div>
+      </div>
+    </section>
+
+    <section class="cards" id="grade-cards"></section>
+
+    <section class="toolbar">
+      <div class="btn-group">
+        <button class="btn act-all" data-tier="all">Tất cả</button>
+        <button class="btn" data-tier="high">🟢 Đạt (≥8)</button>
+        <button class="btn" data-tier="mid">🟡 5–7,9</button>
+        <button class="btn" data-tier="low">🔴 Chưa làm / &lt;5</button>
+      </div>
+      <div class="btn-group">
+        <span class="count-hint" id="visible-count"></span>
+        <button class="btn" id="expand-all">Mở tất cả</button>
+        <button class="btn" id="collapse-all">Thu gọn</button>
+      </div>
+    </section>
+
+    <section id="sections"></section>
+  </main>
+
+  <footer>
+    <span>Nguồn: Book Map SGK Tiếng Anh Global Success 6–9 &amp; kho <a href="https://github.com/haidangtr25/lich-su-hoc-tieng-anh-8">haidangtr25/lich-su-hoc-tieng-anh-8</a></span>
+    <span>Điểm tự đồng bộ qua <code>scores.json</code> (GitHub Actions) &amp; <code>localStorage</code></span>
+  </footer>
+
+  <script>
+    const GRADES = [{"id": "g6", "code": "LỚP 6", "color": "#4f819e", "title": "Tiếng Anh 6 – Global Success", "items": [{"unit": "Unit 1", "unum": 1, "sem": 1, "term": "mid", "topic": "My New School", "stmt": "Present simple", "vi": "Thì hiện tại đơn", "review": "bo-sung-6-7-8/l6-u1-hien-tai-don/01-on-tap-l6-u1-hien-tai-don.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u1-hien-tai-don", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 1", "unum": 1, "sem": 1, "term": "mid", "topic": "My New School", "stmt": "Adverbs of frequency", "vi": "Trạng từ chỉ tần suất (always, usually, often...)", "review": "bo-sung-6-7-8/l6-u1-trang-tu-tan-suat/01-on-tap-l6-u1-trang-tu-tan-suat.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u1-trang-tu-tan-suat", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 2", "unum": 2, "sem": 1, "term": "mid", "topic": "My House", "stmt": "Possessive case", "vi": "Sở hữu cách ('s)", "review": "bo-sung-6-7-8/l6-u2-so-huu-cach/01-on-tap-l6-u2-so-huu-cach.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u2-so-huu-cach", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 2", "unum": 2, "sem": 1, "term": "mid", "topic": "My House", "stmt": "Prepositions of place", "vi": "Giới từ chỉ nơi chốn (in, on, under, next to...)", "review": "bo-sung-6-7-8/l6-u2-gioi-tu-noi-chon/01-on-tap-l6-u2-gioi-tu-noi-chon.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u2-gioi-tu-noi-chon", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 3", "unum": 3, "sem": 1, "term": "mid", "topic": "My Friends", "stmt": "Present continuous", "vi": "Thì hiện tại tiếp diễn", "review": "bo-sung-6-7-8/l6-u3-hien-tai-tiep-dien/01-on-tap-l6-u3-hien-tai-tiep-dien.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u3-hien-tai-tiep-dien", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 4", "unum": 4, "sem": 1, "term": "final", "topic": "My Neighbourhood", "stmt": "Comparative adjectives", "vi": "So sánh hơn của tính từ", "review": "17-12 - So sanh hon/01-on-tap-so-sanh.html", "test": "17-12 - So sanh hon/02-kiem-tra-so-sanh.html", "extraReview": "", "session": "2026-12-17-so-sanh-v2", "note": "Cover chung với so sánh hơn trạng từ trong bài 17-12."}, {"unit": "Unit 5", "unum": 5, "sem": 1, "term": "final", "topic": "Natural Wonders of Viet Nam", "stmt": "Countable and uncountable nouns", "vi": "Danh từ đếm được / không đếm được", "review": "17-12 - Danh tu/01-on-tap-danh-tu.html", "test": "17-12 - Danh tu/02-kiem-tra-danh-tu.html", "extraReview": "", "session": "2026-12-17-danh-tu-v2", "note": "Kèm lượng từ much, many, a little, a few và câu hỏi How much / How many."}, {"unit": "Unit 5", "unum": 5, "sem": 1, "term": "final", "topic": "Natural Wonders of Viet Nam", "stmt": "Modal verb: must / mustn't", "vi": "Động từ khuyết thiếu must / mustn't", "review": "bo-sung-6-7-8/l6-u5-must-mustnt/01-on-tap-l6-u5-must-mustnt.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u5-must-should", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 6", "unum": 6, "sem": 1, "term": "final", "topic": "Our Tet Holiday", "stmt": "Should / shouldn't for advice", "vi": "Lời khuyên với should / shouldn't", "review": "bo-sung-6-7-8/l6-u5-must-mustnt/01-on-tap-l6-u5-must-mustnt.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u5-must-should", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 6", "unum": 6, "sem": 1, "term": "final", "topic": "Our Tet Holiday", "stmt": "Some / any for amount", "vi": "Lượng từ some / any", "review": "bo-sung-6-7-8/l6-u6-some-any/01-on-tap-l6-u6-some-any.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u6-some-any", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 7", "unum": 7, "sem": 2, "term": "mid", "topic": "Television", "stmt": "Wh-questions", "vi": "Câu hỏi có từ để hỏi", "review": "29-11 - Wh-questions Unit 4/01-on-tap-wh-questions-unit-4.html", "test": "29-11 - Wh-questions Unit 4/02-kiem-tra-wh-questions-unit-4.html", "extraReview": "", "session": "2026-11-29-lop8-unit4-wh-questions", "note": "Bao gồm What, Where, When, Why, Which, Who, How, How tall, How many, How much."}, {"unit": "Unit 7", "unum": 7, "sem": 2, "term": "mid", "topic": "Television", "stmt": "Conjunctions in compound sentences: and, but, so", "vi": "Liên từ câu ghép (and, but, so)", "review": "10-12 - Cau don va cau ghep/01-on-tap-cau-don-cau-ghep.html", "test": "10-12 - Cau don va cau ghep/02-kiem-tra-cau-don-cau-ghep.html", "extraReview": "", "session": "2026-12-10-cau-don-cau-ghep-v2", "note": "Có cả or, however, therefore, otherwise."}, {"unit": "Unit 8", "unum": 8, "sem": 2, "term": "mid", "topic": "Sports and Games", "stmt": "Past simple", "vi": "Thì quá khứ đơn", "review": "05-12 - Qua khu don/01-on-tap-qua-khu-don-10-the.html", "test": "05-12 - Qua khu don/02-kiem-tra-qua-khu-don.html", "extraReview": "", "session": "2026-12-05-qua-khu-don-v2", "note": "Bao gồm động từ to be và động từ thường."}, {"unit": "Unit 8", "unum": 8, "sem": 2, "term": "mid", "topic": "Sports and Games", "stmt": "Imperatives", "vi": "Câu mệnh lệnh", "review": "bo-sung-6-7-8/l6-u8-cau-menh-lenh/01-on-tap-l6-u8-cau-menh-lenh.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u8-cau-menh-lenh", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 9", "unum": 9, "sem": 2, "term": "mid", "topic": "Cities of the World", "stmt": "Possessive adjectives", "vi": "Tính từ sở hữu (my, your, his, her...)", "review": "bo-sung-6-7-8/l6-u9-tinh-tu-so-huu/01-on-tap-l6-u9-tinh-tu-so-huu.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u9-tinh-tu-so-huu", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 9", "unum": 9, "sem": 2, "term": "mid", "topic": "Cities of the World", "stmt": "Possessive pronouns", "vi": "Đại từ sở hữu (mine, yours, his, hers...)", "review": "bo-sung-6-7-8/l6-u9-dai-tu-so-huu/01-on-tap-l6-u9-dai-tu-so-huu.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u9-dai-tu-so-huu", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 10", "unum": 10, "sem": 2, "term": "final", "topic": "Our Houses in the Future", "stmt": "Future simple", "vi": "Thì tương lai đơn (will / won't)", "review": "05-12 - Tuong lai don/01-on-tap-tuong-lai-don-10-the.html", "test": "05-12 - Tuong lai don/02-kiem-tra-tuong-lai-don.html", "extraReview": "", "session": "2026-12-05-tuong-lai-don-v2", "note": "Đủ 3 thể khẳng định, phủ định, nghi vấn."}, {"unit": "Unit 10", "unum": 10, "sem": 2, "term": "final", "topic": "Our Houses in the Future", "stmt": "Might for possibility", "vi": "Khả năng trong tương lai với might", "review": "bo-sung-6-7-8/l6-u10-might/01-on-tap-l6-u10-might.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u10-might", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 11", "unum": 11, "sem": 2, "term": "final", "topic": "Our Greener World", "stmt": "Articles", "vi": "Mạo từ (a, an, the)", "review": "17-12 - Mao tu/01-on-tap-mao-tu.html", "test": "17-12 - Mao tu/02-kiem-tra-mao-tu.html", "extraReview": "", "session": "2026-12-17-mao-tu-v2", "note": "Bao gồm cả không dùng mạo từ (Ø)."}, {"unit": "Unit 11", "unum": 11, "sem": 2, "term": "final", "topic": "Our Greener World", "stmt": "First conditional", "vi": "Câu điều kiện loại 1", "review": "17-12 - Cau dieu kien loai 1/01-on-tap-dieu-kien.html", "test": "17-12 - Cau dieu kien loai 1/02-kiem-tra-dieu-kien.html", "extraReview": "10-12 - Cau dieu kien loai 1/01-on-tap-cau-dieu-kien-loai-1.html", "session": "2026-12-17-dieu-kien-v2", "note": "Có 2 phiên bản: bản 10-12 và bản 17-12."}, {"unit": "Unit 12", "unum": 12, "sem": 2, "term": "final", "topic": "Robots", "stmt": "Superlative adjectives (short adjectives)", "vi": "So sánh nhất của tính từ ngắn", "review": "bo-sung-6-7-8/l6-u12-so-sanh-nhat/01-on-tap-l6-u12-so-sanh-nhat.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u12-so-sanh-nhat", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}]}, {"id": "g7", "code": "LỚP 7", "color": "#766899", "title": "Tiếng Anh 7 – Global Success", "items": [{"unit": "Unit 1", "unum": 1, "sem": 1, "term": "mid", "topic": "Hobbies", "stmt": "Present simple", "vi": "Thì hiện tại đơn", "review": "bo-sung-6-7-8/l6-u1-hien-tai-don/01-on-tap-l6-u1-hien-tai-don.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u1-hien-tai-don", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 2", "unum": 2, "sem": 1, "term": "mid", "topic": "Healthy Living", "stmt": "Simple sentences", "vi": "Câu đơn", "review": "10-12 - Cau don va cau ghep/01-on-tap-cau-don-cau-ghep.html", "test": "10-12 - Cau don va cau ghep/02-kiem-tra-cau-don-cau-ghep.html", "extraReview": "", "session": "2026-12-10-cau-don-cau-ghep-v2", "note": "Học chung với câu ghép."}, {"unit": "Unit 3", "unum": 3, "sem": 1, "term": "mid", "topic": "Community Service", "stmt": "Past simple", "vi": "Thì quá khứ đơn", "review": "05-12 - Qua khu don/01-on-tap-qua-khu-don-10-the.html", "test": "05-12 - Qua khu don/02-kiem-tra-qua-khu-don.html", "extraReview": "", "session": "2026-12-05-qua-khu-don-v2", "note": "Đã có bộ ôn tập & kiểm tra 05-12."}, {"unit": "Unit 4", "unum": 4, "sem": 1, "term": "final", "topic": "Music and Arts", "stmt": "Comparisons: like, different from, (not) as ... as", "vi": "So sánh giống / khác / ngang bằng", "review": "bo-sung-6-7-8/l7-u4-so-sanh-khac/01-on-tap-l7-u4-so-sanh-khac.html", "test": "", "extraReview": "", "session": "2027-01-01-l7-u4-so-sanh-khac", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 5", "unum": 5, "sem": 1, "term": "final", "topic": "Food and Drink", "stmt": "some, a lot of, lots of", "vi": "Từ chỉ lượng some, a lot of, lots of", "review": "bo-sung-6-7-8/l7-u5-luong-tu/01-on-tap-l7-u5-luong-tu.html", "test": "", "extraReview": "", "session": "2027-01-01-l7-u5-luong-tu", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 6", "unum": 6, "sem": 1, "term": "final", "topic": "A Visit to a School", "stmt": "Prepositions of time and place", "vi": "Giới từ chỉ thời gian & nơi chốn", "review": "bo-sung-6-7-8/l7-u6-gioi-tu-in-on-at/01-on-tap-l7-u6-gioi-tu-in-on-at.html", "test": "", "extraReview": "", "session": "2027-01-01-l7-u6-gioi-tu-in-on-at", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 7", "unum": 7, "sem": 2, "term": "mid", "topic": "Traffic", "stmt": "It indicating distance", "vi": "It chỉ khoảng cách", "review": "bo-sung-6-7-8/l7-u7-it-khoang-cach/01-on-tap-l7-u7-it-khoang-cach.html", "test": "", "extraReview": "", "session": "2027-01-01-l7-u7-it-khoang-cach", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 7", "unum": 7, "sem": 2, "term": "mid", "topic": "Traffic", "stmt": "Should / shouldn't", "vi": "Động từ khuyết thiếu should / shouldn't", "review": "bo-sung-6-7-8/l6-u5-must-mustnt/01-on-tap-l6-u5-must-mustnt.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u5-must-should", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 8", "unum": 8, "sem": 2, "term": "mid", "topic": "Films", "stmt": "Connector: however", "vi": "Từ nối tương phản however", "review": "10-12 - Cau don va cau ghep/01-on-tap-cau-don-cau-ghep.html", "test": "10-12 - Cau don va cau ghep/02-kiem-tra-cau-don-cau-ghep.html", "extraReview": "", "session": "2026-12-10-cau-don-cau-ghep-v2", "note": "Đã dạy kèm dấu chấm phẩy + phẩy trong bài câu ghép 10-12."}, {"unit": "Unit 8", "unum": 8, "sem": 2, "term": "mid", "topic": "Films", "stmt": "Connectors: although / though", "vi": "Liên từ nhượng bộ although / though", "review": "bo-sung-6-7-8/l7-u8-although-though/01-on-tap-l7-u8-although-though.html", "test": "", "extraReview": "", "session": "2027-01-01-l7-u8-although-though", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 9", "unum": 9, "sem": 2, "term": "mid", "topic": "Festivals Around the World", "stmt": "Yes / No questions", "vi": "Câu hỏi Yes / No", "review": "bo-sung-6-7-8/l7-u9-yes-no-questions/01-on-tap-l7-u9-yes-no-questions.html", "test": "", "extraReview": "", "session": "2027-01-01-l7-u9-yes-no-questions", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 10", "unum": 10, "sem": 2, "term": "final", "topic": "Energy Sources", "stmt": "Present continuous", "vi": "Thì hiện tại tiếp diễn", "review": "bo-sung-6-7-8/l6-u3-hien-tai-tiep-dien/01-on-tap-l6-u3-hien-tai-tiep-dien.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u3-hien-tai-tiep-dien", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 11", "unum": 11, "sem": 2, "term": "final", "topic": "Travelling in the Future", "stmt": "Future simple", "vi": "Thì tương lai đơn", "review": "05-12 - Tuong lai don/01-on-tap-tuong-lai-don-10-the.html", "test": "05-12 - Tuong lai don/02-kiem-tra-tuong-lai-don.html", "extraReview": "", "session": "2026-12-05-tuong-lai-don-v2", "note": "Đã có bộ ôn tập & kiểm tra 05-12."}, {"unit": "Unit 11", "unum": 11, "sem": 2, "term": "final", "topic": "Travelling in the Future", "stmt": "Possessive pronouns", "vi": "Đại từ sở hữu", "review": "bo-sung-6-7-8/l6-u9-dai-tu-so-huu/01-on-tap-l6-u9-dai-tu-so-huu.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u9-dai-tu-so-huu", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 12", "unum": 12, "sem": 2, "term": "final", "topic": "English-speaking Countries", "stmt": "Articles", "vi": "Mạo từ (a, an, the, Ø)", "review": "17-12 - Mao tu/01-on-tap-mao-tu.html", "test": "17-12 - Mao tu/02-kiem-tra-mao-tu.html", "extraReview": "", "session": "2026-12-17-mao-tu-v2", "note": "Đã có đủ a/an/the và Ø."}]}, {"id": "g8", "code": "LỚP 8", "color": "#b87a52", "title": "Tiếng Anh 8 – Global Success", "items": [{"unit": "Unit 1", "unum": 1, "sem": 1, "term": "mid", "topic": "Leisure Time", "stmt": "Verbs of liking / disliking + gerunds / to-infinitives", "vi": "Động từ chỉ sở thích + V-ing / to-V", "review": "17-12 - So thich/01-on-tap-so-thich.html", "test": "17-12 - So thich/02-kiem-tra-so-thich.html", "extraReview": "", "session": "2026-12-17-so-thich-v2", "note": "enjoy, mind, detest, like, love, hate, prefer, be keen on, be interested in."}, {"unit": "Unit 2", "unum": 2, "sem": 1, "term": "mid", "topic": "Life in the Countryside", "stmt": "Comparative forms of adverbs", "vi": "So sánh hơn của trạng từ", "review": "17-12 - So sanh hon/01-on-tap-so-sanh.html", "test": "17-12 - So sanh hon/02-kiem-tra-so-sanh.html", "extraReview": "", "session": "2026-12-17-so-sanh-v2", "note": "Gồm cả tính từ, trạng từ và bất quy tắc (early, fast, well, badly)."}, {"unit": "Unit 3", "unum": 3, "sem": 1, "term": "mid", "topic": "Teenagers", "stmt": "Simple sentences and compound sentences", "vi": "Câu đơn & câu ghép", "review": "10-12 - Cau don va cau ghep/01-on-tap-cau-don-cau-ghep.html", "test": "10-12 - Cau don va cau ghep/02-kiem-tra-cau-don-cau-ghep.html", "extraReview": "", "session": "2026-12-10-cau-don-cau-ghep-v2", "note": "and, but, or, so; however, therefore, otherwise."}, {"unit": "Unit 4", "unum": 4, "sem": 1, "term": "final", "topic": "Ethnic Groups of Viet Nam", "stmt": "Wh-questions", "vi": "Câu hỏi có từ để hỏi", "review": "29-11 - Wh-questions Unit 4/01-on-tap-wh-questions-unit-4.html", "test": "29-11 - Wh-questions Unit 4/02-kiem-tra-wh-questions-unit-4.html", "extraReview": "", "session": "2026-11-29-lop8-unit4-wh-questions", "note": "Bài ôn đúng Unit 4 lớp 8."}, {"unit": "Unit 4", "unum": 4, "sem": 1, "term": "final", "topic": "Ethnic Groups of Viet Nam", "stmt": "Yes / No questions", "vi": "Câu hỏi Yes / No", "review": "bo-sung-6-7-8/l7-u9-yes-no-questions/01-on-tap-l7-u9-yes-no-questions.html", "test": "", "extraReview": "", "session": "2027-01-01-l7-u9-yes-no-questions", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 4", "unum": 4, "sem": 1, "term": "final", "topic": "Ethnic Groups of Viet Nam", "stmt": "Countable and uncountable nouns", "vi": "Danh từ đếm được / không đếm được & lượng từ", "review": "17-12 - Danh tu/01-on-tap-danh-tu.html", "test": "17-12 - Danh tu/02-kiem-tra-danh-tu.html", "extraReview": "", "session": "2026-12-17-danh-tu-v2", "note": "Bao gồm much, many, a little, a few."}, {"unit": "Unit 5", "unum": 5, "sem": 1, "term": "final", "topic": "Our Customs and Traditions", "stmt": "Zero article", "vi": "Mạo từ rỗng (Ø)", "review": "17-12 - Mao tu/01-on-tap-mao-tu.html", "test": "17-12 - Mao tu/02-kiem-tra-mao-tu.html", "extraReview": "", "session": "2026-12-17-mao-tu-v2", "note": "Cover chung với a, an, the."}, {"unit": "Unit 6", "unum": 6, "sem": 1, "term": "final", "topic": "Lifestyles", "stmt": "Future simple", "vi": "Thì tương lai đơn", "review": "05-12 - Tuong lai don/01-on-tap-tuong-lai-don-10-the.html", "test": "05-12 - Tuong lai don/02-kiem-tra-tuong-lai-don.html", "extraReview": "", "session": "2026-12-05-tuong-lai-don-v2", "note": "Đã có bộ ôn tập & kiểm tra 05-12."}, {"unit": "Unit 6", "unum": 6, "sem": 1, "term": "final", "topic": "Lifestyles", "stmt": "First conditional", "vi": "Câu điều kiện loại 1", "review": "17-12 - Cau dieu kien loai 1/01-on-tap-dieu-kien.html", "test": "17-12 - Cau dieu kien loai 1/02-kiem-tra-dieu-kien.html", "extraReview": "10-12 - Cau dieu kien loai 1/01-on-tap-cau-dieu-kien-loai-1.html", "session": "2026-12-17-dieu-kien-v2", "note": "Có 2 phiên bản: bản 10-12 và bản 17-12."}, {"unit": "Unit 7", "unum": 7, "sem": 2, "term": "mid", "topic": "Environmental Protection", "stmt": "Complex sentences with adverb clauses of time", "vi": "Câu phức với mệnh đề trạng ngữ chỉ thời gian", "review": "bo-sung-6-7-8/l8-u7-menh-de-thoi-gian/01-on-tap-l8-u7-menh-de-thoi-gian.html", "test": "", "extraReview": "", "session": "2027-01-01-l8-u7-menh-de-thoi-gian", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 8", "unum": 8, "sem": 2, "term": "mid", "topic": "Shopping", "stmt": "Adverbs of frequency", "vi": "Trạng từ chỉ tần suất", "review": "bo-sung-6-7-8/l6-u1-trang-tu-tan-suat/01-on-tap-l6-u1-trang-tu-tan-suat.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u1-trang-tu-tan-suat", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 8", "unum": 8, "sem": 2, "term": "mid", "topic": "Shopping", "stmt": "Present simple for future events", "vi": "Hiện tại đơn mang nghĩa tương lai (lịch trình)", "review": "bo-sung-6-7-8/l8-u8-hien-tai-don-tuong-lai/01-on-tap-l8-u8-hien-tai-don-tuong-lai.html", "test": "", "extraReview": "", "session": "2027-01-01-l8-u8-hien-tai-don-tuong-lai", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 9", "unum": 9, "sem": 2, "term": "mid", "topic": "Natural Disasters", "stmt": "Past continuous", "vi": "Thì quá khứ tiếp diễn", "review": "bo-sung-6-7-8/l8-u9-qua-khu-tiep-dien/01-on-tap-l8-u9-qua-khu-tiep-dien.html", "test": "", "extraReview": "", "session": "2027-01-01-l8-u9-qua-khu-tiep-dien", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 10", "unum": 10, "sem": 2, "term": "final", "topic": "Communication in the Future", "stmt": "Prepositions of place and time", "vi": "Giới từ chỉ nơi chốn & thời gian", "review": "bo-sung-6-7-8/l7-u6-gioi-tu-in-on-at/01-on-tap-l7-u6-gioi-tu-in-on-at.html", "test": "", "extraReview": "", "session": "2027-01-01-l7-u6-gioi-tu-in-on-at", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 10", "unum": 10, "sem": 2, "term": "final", "topic": "Communication in the Future", "stmt": "Possessive pronouns", "vi": "Đại từ sở hữu", "review": "bo-sung-6-7-8/l6-u9-dai-tu-so-huu/01-on-tap-l6-u9-dai-tu-so-huu.html", "test": "", "extraReview": "", "session": "2027-01-01-l6-u9-dai-tu-so-huu", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 11", "unum": 11, "sem": 2, "term": "final", "topic": "Science and Technology", "stmt": "Reported speech (statements)", "vi": "Câu tường thuật – Câu trần thuật", "review": "bo-sung-6-7-8/l8-u11-cau-tuong-thuat-tran-thuat/01-on-tap-l8-u11-cau-tuong-thuat-tran-thuat.html", "test": "", "extraReview": "", "session": "2027-01-01-l8-u11-cau-tuong-thuat-tran-thuat", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}, {"unit": "Unit 12", "unum": 12, "sem": 2, "term": "final", "topic": "Life on Other Planets", "stmt": "Reported speech (questions)", "vi": "Câu tường thuật – Câu hỏi", "review": "bo-sung-6-7-8/l8-u12-cau-tuong-thuat-cau-hoi/01-on-tap-l8-u12-cau-tuong-thuat-cau-hoi.html", "test": "", "extraReview": "", "session": "2027-01-01-l8-u12-cau-tuong-thuat-cau-hoi", "note": "Đã tạo bổ sung HTML ôn tập (8 từ A Closer Look 1 SGK + 20 câu ôn)."}]}, {"id": "g9", "code": "LỚP 9", "color": "#55716b", "title": "Tiếng Anh 9 – Global Success", "items": [{"unit": "Unit 1", "unum": 1, "sem": 1, "term": "mid", "topic": "Local Community", "stmt": "Question words before to-infinitives", "vi": "Từ để hỏi + to-V", "review": "bo-sung-9/l9-u1-question-words-to-v/01-on-tap-l9-u1-question-words-to-v.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u1-question-words-to-v", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 1", "unum": 1, "sem": 1, "term": "mid", "topic": "Local Community", "stmt": "Phrasal verbs (1)", "vi": "Cụm động từ (phần 1)", "review": "bo-sung-9/l9-u1-2-phrasal-verbs/01-on-tap-l9-u1-2-phrasal-verbs.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u1-2-phrasal-verbs", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 2", "unum": 2, "sem": 1, "term": "mid", "topic": "City Life", "stmt": "Double comparatives", "vi": "So sánh kép (the more..., the more...)", "review": "bo-sung-9/l9-u2-double-comparatives/01-on-tap-l9-u2-double-comparatives.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u2-double-comparatives", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 2", "unum": 2, "sem": 1, "term": "mid", "topic": "City Life", "stmt": "Phrasal verbs (2)", "vi": "Cụm động từ (phần 2)", "review": "bo-sung-9/l9-u1-2-phrasal-verbs/01-on-tap-l9-u1-2-phrasal-verbs.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u1-2-phrasal-verbs", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 3", "unum": 3, "sem": 1, "term": "mid", "topic": "Healthy Living for Teens", "stmt": "Modal verbs in first conditional sentences", "vi": "Động từ khuyết thiếu trong câu ĐK loại 1", "review": "bo-sung-9/l9-u3-modal-verbs-first-conditional/01-on-tap-l9-u3-modal-verbs-first-conditional.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u3-modal-verbs-first-conditional", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 4", "unum": 4, "sem": 1, "term": "final", "topic": "Remembering the Past", "stmt": "Past continuous", "vi": "Thì quá khứ tiếp diễn", "review": "bo-sung-6-7-8/l8-u9-qua-khu-tiep-dien/01-on-tap-l8-u9-qua-khu-tiep-dien.html", "test": "", "extraReview": "", "session": "2027-01-01-l8-u9-qua-khu-tiep-dien", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 4", "unum": 4, "sem": 1, "term": "final", "topic": "Remembering the Past", "stmt": "Wish + past simple", "vi": "Câu ước ở hiện tại (wish + QKĐ)", "review": "bo-sung-9/l9-u4-wish-past-simple/01-on-tap-l9-u4-wish-past-simple.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u4-wish-past-simple", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 5", "unum": 5, "sem": 1, "term": "final", "topic": "Our Experiences", "stmt": "Present perfect", "vi": "Thì hiện tại hoàn thành", "review": "bo-sung-9/l9-u5-present-perfect/01-on-tap-l9-u5-present-perfect.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u5-present-perfect", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 6", "unum": 6, "sem": 1, "term": "final", "topic": "Vietnamese Lifestyle: Then and Now", "stmt": "Verbs + to-infinitive / Verbs + V-ing", "vi": "Động từ + to-V / V-ing (mở rộng)", "review": "bo-sung-9/l9-u6-verbs-to-v-ving/01-on-tap-l9-u6-verbs-to-v-ving.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u6-verbs-to-v-ving", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 7", "unum": 7, "sem": 2, "term": "mid", "topic": "Natural Wonders of the World", "stmt": "Reported speech (Yes / No questions)", "vi": "Câu tường thuật câu hỏi Yes / No", "review": "bo-sung-9/l9-u7-reported-yes-no/01-on-tap-l9-u7-reported-yes-no.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u7-reported-yes-no", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 8", "unum": 8, "sem": 2, "term": "mid", "topic": "Tourism", "stmt": "Relative pronouns", "vi": "Đại từ quan hệ (who, which, whose...)", "review": "bo-sung-9/l9-u8-relative-pronouns/01-on-tap-l9-u8-relative-pronouns.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u8-relative-pronouns", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 9", "unum": 9, "sem": 2, "term": "mid", "topic": "World Englishes", "stmt": "Defining relative clauses", "vi": "Mệnh đề quan hệ xác định", "review": "bo-sung-9/l9-u9-defining-relative-clauses/01-on-tap-l9-u9-defining-relative-clauses.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u9-defining-relative-clauses", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 10", "unum": 10, "sem": 2, "term": "final", "topic": "Planet Earth", "stmt": "Non-defining relative clauses", "vi": "Mệnh đề quan hệ không xác định", "review": "bo-sung-9/l9-u10-non-defining-relative-clauses/01-on-tap-l9-u10-non-defining-relative-clauses.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u10-non-defining-relative-clauses", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 11", "unum": 11, "sem": 2, "term": "final", "topic": "Electronic Devices", "stmt": "suggest / advise / recommend + V-ing / should", "vi": "Gợi ý / khuyên bảo với suggest, advise, recommend", "review": "bo-sung-9/l9-u11-suggest-advise-recommend/01-on-tap-l9-u11-suggest-advise-recommend.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u11-suggest-advise-recommend", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}, {"unit": "Unit 12", "unum": 12, "sem": 2, "term": "final", "topic": "Career Choices", "stmt": "Adverbial clauses of concession, result, and reason", "vi": "Mệnh đề trạng ngữ chỉ nhượng bộ, kết quả, nguyên nhân", "review": "bo-sung-9/l9-u12-adverbial-clauses/01-on-tap-l9-u12-adverbial-clauses.html", "test": "", "extraReview": "", "session": "2027-01-01-l9-u12-adverbial-clauses", "note": "Đã tạo bổ sung HTML ôn tập lớp 9 (8 từ SGK + cổng 4 câu + 5 ý chép vở)."}]}];
+
+    const state = {
+      tier: "all",
+      grade: "all",
+      query: "",
+      remoteScores: {},
+      remoteUpdated: null
+    };
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const urlPath = (p) => p.split("/").map(encodeURIComponent).join("/");
+    const fmtScore = (n) => Number(n).toFixed(1).replace(".", ",");
+
+    function readLocalScore(session) {
+      if (!session) return null;
+      for (const suffix of [":practice:v3", ":practice:v2", ":practice:v1"]) {
+        try {
+          const raw = localStorage.getItem(session + suffix);
+          if (!raw) continue;
+          const obj = JSON.parse(raw);
+          if (Array.isArray(obj.attempts) && obj.attempts.length) {
+            const bestCorrect = Math.max(...obj.attempts.map((a) => a.correct || 0));
+            const total = 20;
+            return {
+              score: Number((bestCorrect * 10 / total).toFixed(2)),
+              correct: bestCorrect,
+              total,
+              attempts: obj.attempts.length,
+              code: obj.gate ? obj.gate.code : "",
+              source: "máy này"
+            };
+          }
+        } catch {}
+      }
+      return null;
+    }
+
+    function getScoreInfo(item) {
+      const rem = item.session ? state.remoteScores[item.session] : null;
+      const loc = readLocalScore(item.session);
+      if (rem && loc) {
+        return Number(loc.score) > Number(rem.score) ? loc : { ...rem, source: "GitHub (scores.json)" };
+      }
+      if (rem) return { ...rem, source: "GitHub (scores.json)" };
+      if (loc) return loc;
+      return null;
+    }
+
+    function getTier(info) {
+      if (!info || typeof info.score !== "number") return "low";
+      if (info.score >= 8) return "high";
+      if (info.score >= 5) return "mid";
+      return "low";
+    }
+
+    function renderOverview() {
+      let total = 0, hi = 0, mid = 0, low = 0;
+      GRADES.forEach((g) => g.items.forEach((it) => {
+        total++;
+        const t = getTier(getScoreInfo(it));
+        if (t === "high") hi++;
+        else if (t === "mid") mid++;
+        else low++;
+      }));
+      const pctHi = total ? Math.round((hi / total) * 100) : 0;
+      const pctMid = total ? Math.round((mid / total) * 100) : 0;
+      document.getElementById("overall-pct").textContent = pctHi + "%";
+      document.getElementById("bar-high").style.width = pctHi + "%";
+      document.getElementById("bar-mid").style.width = pctMid + "%";
+      document.getElementById("overall-count").textContent = `${hi} đạt · ${mid} cần ôn · ${low} chưa làm/<5`;
+
+      const cardsEl = document.getElementById("grade-cards");
+      cardsEl.innerHTML = GRADES.map((g) => {
+        let gHi = 0, gMid = 0, gLow = 0;
+        g.items.forEach((it) => {
+          const t = getTier(getScoreInfo(it));
+          if (t === "high") gHi++; else if (t === "mid") gMid++; else gLow++;
+        });
+        const tot = g.items.length;
+        const pH = Math.round((gHi / tot) * 100);
+        const pM = Math.round((gMid / tot) * 100);
+        const active = state.grade === g.id ? "active" : "";
+        return `
+          <button class="card ${active}" data-grade="${g.id}">
+            <div class="card-title">
+              <span>${esc(g.code)}</span>
+              <span class="grade-chip" style="background:${g.color}">${gHi}/${tot} đạt</span>
+            </div>
+            <div class="card-nums">
+              <span class="c-high">🟢 ${gHi}</span>
+              <span class="c-mid">🟡 ${gMid}</span>
+              <span class="c-low">🔴 ${gLow}</span>
+            </div>
+            <div class="bar"><span class="seg-high" style="width:${pH}%"></span><span class="seg-mid" style="width:${pM}%"></span></div>
+          </button>
+        `;
+      }).join("");
+
+      cardsEl.querySelectorAll(".card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.grade;
+          state.grade = state.grade === id ? "all" : id;
+          renderOverview();
+          renderSections();
+        });
+      });
+    }
+
+    function matches(item, g) {
+      if (state.grade !== "all" && g.id !== state.grade) return false;
+      const tier = getTier(getScoreInfo(item));
+      if (state.tier !== "all" && tier !== state.tier) return false;
+      const q = state.query.trim().toLowerCase();
+      if (!q) return true;
+      return [g.title, item.unit, item.topic, item.stmt, item.vi, item.note || ""].join(" ").toLowerCase().includes(q);
+    }
+
+    function renderOp(it, g) {
+      const info = getScoreInfo(it);
+      const tier = getTier(info);
+      const pillTxt = info ? `${fmtScore(info.score)}/10` : "CHƯA LÀM";
+      const statusDesc = info
+        ? `${tier === "high" ? "🟢 Đạt" : tier === "mid" ? "🟡 Cần ôn thêm" : "🔴 Chưa đạt"} · ${fmtScore(info.score)}/10 (${info.correct}/${info.total} câu · nguồn: ${info.source})${info.code ? " · Mã vở: " + info.code : ""}`
+        : "🔴 Chưa có điểm ghi nhận (em mở bài Ôn tập, làm và bấm 'Gửi điểm lên GitHub' để đồng bộ 2 máy).";
+
+      const actions = it.review ? `
+        <div class="action-row">
+          <a class="link-btn primary" href="${urlPath(it.review)}" target="_blank" rel="noopener">📖 Mở bài Ôn tập</a>
+          <a class="link-btn secondary" href="${urlPath(it.review)}" download>⬇ Tải HTML</a>
+          ${it.test ? `<a class="link-btn secondary" href="${urlPath(it.test)}" target="_blank" rel="noopener">📝 Đề Kiểm tra</a>` : ""}
+          ${it.extraReview ? `<a class="link-btn secondary" href="${urlPath(it.extraReview)}" target="_blank" rel="noopener">📄 Bản cũ</a>` : ""}
+        </div>
+      ` : "";
+
+      return `
+        <article class="op tier-${tier}">
+          <button class="op-summary" type="button">
+            <span class="score-pill">${pillTxt}</span>
+            <span class="unit-tag">${esc(it.unit)}</span>
+            <span class="op-statement">${esc(it.stmt)}</span>
+            <span class="op-vi">${esc(it.vi)}</span>
+            <span class="op-topic">${esc(it.topic)}</span>
+            <span class="chev">▼</span>
+          </button>
+          <div class="op-details">
+            <div class="detail-grid">
+              <div class="detail-item"><div class="k">Chủ đề / Unit</div><div class="v">${esc(g.code)} · ${esc(it.unit)} — ${esc(it.topic)}</div></div>
+              <div class="detail-item"><div class="k">Kết quả điểm</div><div class="v">${esc(statusDesc)}</div></div>
+              <div class="detail-item"><div class="k">Ghi chú</div><div class="v">${esc(it.note || "—")}</div></div>
+            </div>
+            ${actions}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSections() {
+      const root = document.getElementById("sections");
+      let shown = 0;
+      const html = GRADES.map((g) => {
+        const vis = g.items.filter((i) => matches(i, g));
+        if (!vis.length) return "";
+        shown += vis.length;
+        const gHi = g.items.filter((i) => getTier(getScoreInfo(i)) === "high").length;
+
+        const semHtml = [1, 2].map((sem) => {
+          const sItems = vis.filter((i) => i.sem === sem);
+          if (!sItems.length) return "";
+          const midItems = sItems.filter((i) => i.term === "mid");
+          const finItems = sItems.filter((i) => i.term === "final");
+          const midRange = sem === 1 ? "Unit 1 – 3" : "Unit 7 – 9";
+          const finRange = sem === 1 ? "Unit 4 – 6" : "Unit 10 – 12";
+          return `
+            <div class="sem-box">
+              <button class="sem-head" type="button">
+                <span>Học kỳ ${sem} (${sem === 1 ? "Unit 1 – 6" : "Unit 7 – 12"})</span>
+                <span style="display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted)">
+                  <span>${sItems.length} mục</span>
+                  <span class="chev">▼</span>
+                </span>
+              </button>
+              <div class="sem-body">
+                ${midItems.length ? `
+                  <div class="term-box">
+                    <div class="term-head">
+                      <span class="term-title">📌 Giữa học kỳ ${sem} (${midRange})</span>
+                      <span class="term-note">${midItems.length} chủ điểm</span>
+                    </div>
+                    <div class="term-list">${midItems.map((it) => renderOp(it, g)).join("")}</div>
+                  </div>
+                ` : ""}
+                ${finItems.length ? `
+                  <div class="term-box">
+                    <div class="term-head">
+                      <span class="term-title">🏁 Cuối học kỳ ${sem} (${finRange})</span>
+                      <span class="term-note">Bài thi cuối kỳ gồm ôn Giữa kỳ (${midRange}) + phần mới (${finRange})</span>
+                    </div>
+                    <div class="term-list">${finItems.map((it) => renderOp(it, g)).join("")}</div>
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="grade-sec" data-grade="${g.id}">
+            <button class="grade-head" type="button">
+              <span class="grade-title">
+                <span class="grade-chip" style="background:${g.color}">${esc(g.code)}</span>
+                ${esc(g.title)}
+              </span>
+              <span class="grade-meta">
+                <span>🟢 ${gHi}/${g.items.length} đạt</span>
+                <span class="chev">▼</span>
+              </span>
+            </button>
+            <div class="grade-body">${semHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      root.innerHTML = html || `<div class="empty">Không tìm thấy chủ điểm nào khớp bộ lọc hiện tại.</div>`;
+      document.getElementById("visible-count").textContent = `Hiển thị ${shown} mục`;
+
+      root.querySelectorAll(".grade-head").forEach((h) => h.addEventListener("click", () => h.parentElement.classList.toggle("collapsed")));
+      root.querySelectorAll(".sem-head").forEach((h) => h.addEventListener("click", () => h.parentElement.classList.toggle("collapsed")));
+      root.querySelectorAll(".op-summary").forEach((b) => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+    }
+
+    document.querySelectorAll("[data-tier]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.tier = btn.dataset.tier;
+        document.querySelectorAll("[data-tier]").forEach((x) => x.classList.remove("act-all", "act-high", "act-mid", "act-low"));
+        btn.classList.add("act-" + state.tier);
+        renderSections();
+      });
+    });
+    document.getElementById("search").addEventListener("input", (e) => { state.query = e.target.value; renderSections(); });
+    document.getElementById("expand-all").addEventListener("click", () => {
+      document.querySelectorAll(".grade-sec, .sem-box").forEach((s) => s.classList.remove("collapsed"));
+      document.querySelectorAll(".op").forEach((o) => o.classList.add("open"));
+    });
+    document.getElementById("collapse-all").addEventListener("click", () => {
+      document.querySelectorAll(".op").forEach((o) => o.classList.remove("open"));
+    });
+
+    async function loadScores() {
+      try {
+        const res = await fetch("./scores.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          state.remoteScores = data.scores || {};
+          state.remoteUpdated = data.updatedAt || null;
+          const cnt = Object.keys(state.remoteScores).length;
+          document.getElementById("sync-note").innerHTML = `Đã đồng bộ <strong>${cnt}</strong> bài có điểm từ <code>scores.json</code> · <a href="LICH-SU.md">Lịch sử gia sư</a> · <a href="TIEN-DO-NGU-PHAP.md">Bản Markdown</a>`;
+        }
+      } catch {
+        document.getElementById("sync-note").innerHTML = `Đang đọc điểm cục bộ trên máy này · <a href="LICH-SU.md">Lịch sử gia sư</a> · <a href="TIEN-DO-NGU-PHAP.md">Bản Markdown</a>`;
+      }
+      renderOverview();
+      renderSections();
+    }
+
+    loadScores();
+  </script>
+</body>
+</html>
