@@ -10,13 +10,13 @@ permissions:
 
 jobs:
   record:
-    if: startsWith(github.event.issue.title, '[Score]')
+    if: startsWith(github.event.issue.title, '[Score]') || startsWith(github.event.issue.title, '[Anki]')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Parse score JSON and update scores.json
+      - name: Parse score / Anki JSON and update scores.json
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
@@ -28,30 +28,50 @@ jobs:
           if not m:
               raise SystemExit("No JSON block found in issue body")
           data = json.loads(m.group(1))
-          session = str(data["session"]).strip()
-          score = round(float(data["score"]), 2)
-          assert 0.0 <= score <= 10.0, "Score out of range"
 
           path = "scores.json"
-          store = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"scores": {}}
-          prev = store.get("scores", {}).get(session)
-          best = max(score, float(prev["score"])) if prev and "score" in prev else score
-          store["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-          store.setdefault("scores", {})[session] = {
-              "score": best,
-              "lastScore": score,
-              "correct": int(data.get("correct", 0)),
-              "total": int(data.get("total", 20)),
-              "attempts": int(data.get("attempts", 1)),
-              "gateTries": int(data.get("gateTries", 0)),
-              "code": str(data.get("code", "")),
-              "wrong": data.get("wrong") if isinstance(data.get("wrong"), list) else (prev.get("wrong") if isinstance(prev, dict) else None),
-              "submittedAt": str(data.get("submittedAt", store["updatedAt"])),
-          }
+          store = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"scores": {}, "anki": {"cards": {}, "dailyCounts": {}}}
+          now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          store["updatedAt"] = now_iso
+
+          if "session" in data and "score" in data:
+              session = str(data["session"]).strip()
+              score = round(float(data["score"]), 2)
+              assert 0.0 <= score <= 10.0, "Score out of range"
+              prev = store.get("scores", {}).get(session)
+              best = max(score, float(prev["score"])) if prev and "score" in prev else score
+              store.setdefault("scores", {})[session] = {
+                  "score": best,
+                  "lastScore": score,
+                  "correct": int(data.get("correct", 0)),
+                  "total": int(data.get("total", 20)),
+                  "attempts": int(data.get("attempts", 1)),
+                  "gateTries": int(data.get("gateTries", 0)),
+                  "code": str(data.get("code", "")),
+                  "wrong": data.get("wrong") if isinstance(data.get("wrong"), list) else (prev.get("wrong") if isinstance(prev, dict) else None),
+                  "leeches": data.get("leeches") if isinstance(data.get("leeches"), list) else (prev.get("leeches") if isinstance(prev, dict) else None),
+                  "submittedAt": str(data.get("submittedAt", now_iso)),
+              }
+              print(f"Updated score {session}: best={best}/10")
+
+          anki = data.get("anki")
+          if isinstance(anki, dict):
+              dst_anki = store.setdefault("anki", {"cards": {}, "dailyCounts": {}})
+              dst_cards = dst_anki.setdefault("cards", {})
+              for slug, card in (anki.get("cards") or {}).items():
+                  if not isinstance(card, dict):
+                      continue
+                  prev_c = dst_cards.get(slug) or {}
+                  if str(card.get("lastReviewed", "")) >= str(prev_c.get("lastReviewed", "")):
+                      dst_cards[slug] = card
+              dst_days = dst_anki.setdefault("dailyCounts", {})
+              for day, cnt in (anki.get("dailyCounts") or {}).items():
+                  dst_days[day] = max(int(dst_days.get(day, 0)), int(cnt))
+              print(f"Merged Anki cards={len(dst_cards)}, days={len(dst_days)}")
+
           with open(path, "w", encoding="utf-8") as f:
               json.dump(store, f, ensure_ascii=False, indent=2)
               f.write("\n")
-          print(f"Updated {session}: best={best}/10")
           PY
 
       - name: Commit updated scores.json
