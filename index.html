@@ -145,6 +145,8 @@
     .link-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1px solid transparent; }
     .link-btn.primary { background: var(--accent); color: #fff; }
     .link-btn.primary:hover { background: #3f6f8c; }
+    .link-btn.retry { background: #b45309; color: #fff; }
+    .link-btn.retry:hover { background: #92400e; }
     .link-btn.secondary { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
     .link-btn.secondary:hover { background: #e2e8f0; }
 
@@ -263,6 +265,7 @@
               correct: bestCorrect,
               total,
               attempts: obj.attempts.length,
+              wrong: Array.isArray(obj.attempts.at(-1)?.wrong) ? obj.attempts.at(-1).wrong : null,
               code: obj.gate ? obj.gate.code : "",
               source: "máy này"
             };
@@ -356,13 +359,21 @@
       const info = getScoreInfo(it);
       const tier = getTier(info);
       const pillTxt = info ? `${fmtScore(info.score)}/10` : "CHƯA LÀM";
+      const wrongHint = (info && Array.isArray(info.wrong)) ? ` · còn ${info.wrong.length} câu sai` : "";
       const statusDesc = info
-        ? `${tier === "high" ? "🟢 Đạt" : tier === "mid" ? "🟡 Cần ôn thêm" : "🔴 Chưa đạt"} · ${fmtScore(info.score)}/10 (${info.correct}/${info.total} câu · nguồn: ${info.source})${info.code ? " · Mã vở: " + info.code : ""}`
+        ? `${tier === "high" ? "🟢 Đạt" : tier === "mid" ? "🟡 Cần ôn thêm" : "🔴 Chưa đạt"} · ${fmtScore(info.score)}/10 (${info.correct}/${info.total} câu${wrongHint} · nguồn: ${info.source})${info.code ? " · Mã vở: " + info.code : ""}`
         : "🔴 Chưa có điểm ghi nhận (em mở bài Ôn tập, làm và bấm 'Gửi điểm lên GitHub' để đồng bộ 2 máy).";
 
+      const isNewV3 = it.review && it.review.startsWith("bo-sung-");
+      const canShowRetryModes = (tier === "mid" || tier === "high") && isNewV3;
+      const wrongBtnTxt = (info && Array.isArray(info.wrong)) ? `🎯 Làm lại câu sai (${info.wrong.length} câu ở Tab 3)` : "🎯 Làm lại câu sai (Tab 3)";
       const actions = it.review ? `
         <div class="action-row">
-          <a class="link-btn primary" href="${urlPath(it.review)}" target="_blank" rel="noopener">📖 Mở bài Ôn tập</a>
+          ${canShowRetryModes
+            ? `<a class="link-btn primary" href="${urlPath(it.review)}?mode=retry-all" target="_blank" rel="noopener">🔄 Làm lại bài</a>
+               <a class="link-btn retry" href="${urlPath(it.review)}?mode=retry-wrong" target="_blank" rel="noopener">${wrongBtnTxt}</a>`
+            : `<a class="link-btn primary" href="${urlPath(it.review)}" target="_blank" rel="noopener">📖 Mở bài Ôn tập</a>`
+          }
           <a class="link-btn secondary" href="${urlPath(it.review)}" download>⬇ Tải HTML</a>
           ${it.test ? `<a class="link-btn secondary" href="${urlPath(it.test)}" target="_blank" rel="noopener">📝 Đề Kiểm tra</a>` : ""}
           ${it.extraReview ? `<a class="link-btn secondary" href="${urlPath(it.extraReview)}" target="_blank" rel="noopener">📄 Bản cũ</a>` : ""}

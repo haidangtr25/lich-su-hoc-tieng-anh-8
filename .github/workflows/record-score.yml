@@ -45,6 +45,7 @@ jobs:
               "attempts": int(data.get("attempts", 1)),
               "gateTries": int(data.get("gateTries", 0)),
               "code": str(data.get("code", "")),
+              "wrong": data.get("wrong") if isinstance(data.get("wrong"), list) else (prev.get("wrong") if isinstance(prev, dict) else None),
               "submittedAt": str(data.get("submittedAt", store["updatedAt"])),
           }
           with open(path, "w", encoding="utf-8") as f:
